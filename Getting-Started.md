@@ -110,9 +110,10 @@ For now, lets consider:
 public double add(double num1, double num2) {
     return num1 + num2;
 }
-
-When you call the command `$add`, it will automatically try and parse the next two numbers as `doubles` and pass them to the method.
 ```
+
+When you call the command `$add`, it will automatically try and parse the next two numbers as `doubles` and pass them to the method. If you don't specify two valid numbers, then a help message will be automatically sent.
+
 
 For more examples of what you can do with command methods, check out https://github.com/pumbas600/HalpBot/tree/main/HalpBot-Implementation/src/main/java/nz/pumbas/halpbot/commands.
 
