@@ -2,6 +2,13 @@
 
 _This has been written for HalpBot-Core 1.0.1_
 
+## Contents
+
+* [Adding HalpBot to Your Project](https://github.com/pumbas600/HalpBot/wiki/Getting-Started#adding-halpbot-to-your-project)
+* [Setting up the HalpBot Command Adapter](https://github.com/pumbas600/HalpBot/wiki/Getting-Started#setting-up-the-halpbot-command-adapter)
+* [Creating Commands With HalpBot](https://github.com/pumbas600/HalpBot/wiki/Getting-Started#creating-commands-with-halpbot)
+* [Built-in Commands](https://github.com/pumbas600/HalpBot/wiki/Getting-Started#built-in-commands)
+
 ## Adding HalpBot to Your Project
 
 You can add HalpBot to your project by downloading **HalpBot-Core-1.0.1.jar** from here: https://github.com/pumbas600/HalpBot/releases/tag/1.0.1
@@ -74,8 +81,8 @@ Let's start by creating a simple command called `$ping` which pings the person w
 public class BotCommands
 {
     @Command(alias = "ping", description = "Pings the person who calls this command")
-    public String ping(@Source User author) {
-        return "Haha... " + author.getAsMention();
+    public String ping(MessageReceivedEvent event) {
+        return "Haha... " + event.getAuthor().getAsMention();
     }
 }
 ```
@@ -84,8 +91,18 @@ There are quite a few things going on here, so we'll cover each thing step by st
 
 > **NOTE**: Command aliases are **NOT** case sensitive. Therefore this command could be called by any of the following: $ping, $Ping, $PiNg.
 
-The description parameter describes what this method does and is used by the built-in `halp` command. More information on the built-in commands can be found [here]()
+The description parameter describes what this method does and is used by the built-in `halp` command. More information on the built-in commands can be found [here](https://github.com/pumbas600/HalpBot/wiki/Getting-Started#built-in-commands).
 
+We then get to the method itself. In the parameters of the method, we can see `MessageReceivedEvent event`. This is the `MessageReceivedEvent` that was received by JDA when someone sends messages in discord. This particular one contains the message that was used to invoke the command. Finally, a `String` is returned by the command. The returned values of methods are automatically sent as messages to the channel where they were called by the command adapter. In this case, returning the string is the equivalent of doing:
+
+```java
+String message = "Haha... " + event.getAuthor().getAsMention();
+event.getChannel().sendMessage(message).queue();
+```
+
+You can also return `MessageEmbed`s and they will also be automatically sent as an embed. For custom objects, override the `toString()` method in the class to adjust what is automatically sent to the discord channel.
+
+For more examples of what you can do with command methods, check out https://github.com/pumbas600/HalpBot/tree/main/HalpBot-Implementation/src/main/java/nz/pumbas/halpbot/commands.
 
 ## Built-in Commands
 
