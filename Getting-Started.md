@@ -85,3 +85,8 @@ There are quite a few things going on here, so we'll cover each thing step by st
 > **NOTE**: Command aliases are **NOT** case sensitive. Therefore this command could be called by any of the following: $ping, $Ping, $PiNg.
 
 The description parameter describes what this method does and is used by the built-in `halp` command. More information on the built-in commands can be found [here]()
+
+
+## Built-in Commands
+
+This section is a WIP
