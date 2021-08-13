@@ -35,3 +35,36 @@ tasks.withType(JavaCompile) {
     options.compilerArgs << '-parameters'
 }
 ```
+
+You should then be good to start using HalpBot in your project.
+
+## Setting up the HalpBot Command Adapter
+
+HalpBot has been built on top of the JDA framework. This means it's very simple to integrate the `CommandAdapter` into your bot.
+
+```java
+public class Bot
+{
+    public Bot(String token) throws LoginException {
+        JDABuilder jdaBuilder = JDABuilder.createDefault(token);
+        String commandPrefix = "$";
+
+        // Create a command adapter for the JDABuilder with the specified prefix.
+        AbstractCommandAdapter commandAdapter = new TokenCommandAdapter(jdaBuilder, commandPrefix);
+            
+        // Pass an instance of the class with your commands in them to here.    
+        commandAdapter.registerCommands(new BotCommands());
+        
+        jdaBuilder.build();
+    }
+}
+```
+
+Let's break down what's happening here. Firstly, you're creating a `TokenCommandAdapter` and passing into it the `JDABuilder` and the prefix you want your commands to have. This command adapter is what intercepts messages from JDA and parses them into objects that can be used to call your command method.
+
+Next, we're registering the commands we've made to the command adapter by passing an instance of the class the command methods are within (We'll get to creating commands in a second). You can then build your JDA bot like normal.
+
+## Creating Commands With HalpBot
+
+Commands can be created inside any class simply by annotating a method with `@Command`. When you register commands with the command adapter, it scans the objects you pass to it for methods with this annotation.
+
