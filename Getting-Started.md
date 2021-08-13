@@ -102,6 +102,18 @@ event.getChannel().sendMessage(message).queue();
 
 You can also return `MessageEmbed`s and they will also be automatically sent as an embed. For custom objects, override the `toString()` method in the class to adjust what is automatically sent to the discord channel.
 
+Okay, but what if you wanted to pass in some parameters to your command? Fortunately, HalpBot makes this extremely easy to do. Parameters in your method are automatically interpreted as parameters and parsed to the correct type. Now there are a few things to note: This doesn't apply to anything that extends `GenericEvent` (Like the `MessageReceivedEvent` from before). A more in-depth guide of supported parameters will be created soon.
+
+For now, lets consider: 
+```java
+@Command(alias = "Add", description = "Adds the two specified numbers")
+public double add(double num1, double num2) {
+    return num1 + num2;
+}
+
+When you call the command `$add`, it will automatically try and parse the next two numbers as `doubles` and pass them to the method.
+```
+
 For more examples of what you can do with command methods, check out https://github.com/pumbas600/HalpBot/tree/main/HalpBot-Implementation/src/main/java/nz/pumbas/halpbot/commands.
 
 ## Built-in Commands
