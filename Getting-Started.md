@@ -68,3 +68,20 @@ Next, we're registering the commands we've made to the command adapter by passin
 
 Commands can be created inside any class simply by annotating a method with `@Command`. When you register commands with the command adapter, it scans the objects you pass to it for methods with this annotation.
 
+Let's start by creating a simple command called `$ping` which pings the person who calls it.
+
+```java
+public class BotCommands
+{
+    @Command(alias = "ping", description = "Pings the person who calls this command")
+    public String ping(@Source User author) {
+        return "Haha... " + author.getAsMention();
+    }
+}
+```
+
+There are quite a few things going on here, so we'll cover each thing step by step. Inside the `BotCommands` class, we've created a method called ping with the `@Command` annotation. This tells us that this method is to be used as a command. Inside the `@Command` annotation, the parameter _alias_ specifies what should be used to call this command. 
+
+> **NOTE**: Command aliases are **NOT** case sensitive. Therefore this command could be called by any of the following: $ping, $Ping, $PiNg.
+
+The description parameter describes what this method does and is used by the built-in `halp` command. More information on the built-in commands can be found [here]()
