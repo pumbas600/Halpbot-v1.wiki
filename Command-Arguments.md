@@ -29,7 +29,7 @@ HalpBot comes with built-in parsers that handle the most commonly used types.
 | TextChannel    | A text channel specified by _#channel-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
 | User           | The user specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
 | Member         | The member specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
-| Default Object Parser | See [this]() for more information.
+| Default Object Parser | See [this](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments#custom-objects) for more information.
 
 ## Built-In Annotations
 
