@@ -8,7 +8,7 @@ The `@Command` annotation is used to specify the command data for the annotated 
 | description  | The description of the command which should be returned when using the built-in _halp_ command       | N                    |
 | permission   | The permissions that a user requires to use the command                                              | N                    |
 | restrictedTo | The ids of users who can use the command. If none are specified, then everyone can use the command   | Y                    |
-| reflections  | The `Class`es that can have static methods/fields referenced from. Further information can be found [here]() | Y |
-| command      | This has been deprecated                                                                             | N |
-| commandType  | This is still W.I.P                                                                                  | N |
+| reflections  | The `Class`es that can have static methods/fields referenced from. Further information can be found [here](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments#reflections)                                             | Y                    |
+| command      | This has been deprecated                                                                             | -                    |
+| commandType  | This is still W.I.P                                                                                  | -                    |
 
