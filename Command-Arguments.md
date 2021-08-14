@@ -9,6 +9,26 @@ In HalpBot, method parameters are automatically assumed to be command arguments 
 
 ## Supported Types
 
+HalpBot comes with built-in parsers that handle most commonly used types.
+
+| Type           | Notes
+|----------------|-----------------------------------
+| Byte/byte      |
+| Short/short    |
+| Integer/int    |
+| Long/long      |
+| Float/float    |
+| Double/double  |
+| Character/char |
+| Boolean/bool   | `true` is considered to be any of: _true_, _yes_, _t_, _y_ (Not case-sensitive). Anything else will be `false`
+| String         | By default this only captures a single word
+| Enums          | Not case-sensitive
+| List           | Returns `ArrayList`. By default, you need to surround the elements with _[...]_
+| Set            | Returns `HashSet`. By default, you need to surround the elements with _[...]_
+| Arrays         | By default, you need to surround the elements with _[...]_
+| TextChannel    | A text channel specified by _#channel-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
+| User           | The user specified by _@user-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
+| Member         | The member specified by _@user-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
 
 ## Built-In Annotations
 
