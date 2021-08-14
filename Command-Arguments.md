@@ -27,10 +27,12 @@ HalpBot comes with built-in parsers that handle the most commonly used types.
 | Set            | Returns `HashSet`. By default, you need to surround the elements with _[...]_
 | Arrays         | By default, you need to surround the elements with _[...]_
 | TextChannel    | A text channel specified by _#channel-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
-| User           | The user specified by _@user-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
-| Member         | The member specified by _@user-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
+| User           | The user specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
+| Member         | The member specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
+| Default Object Parser | See [this]() for more information.
 
 ## Built-In Annotations
+
 
 
 ## Custom Objects
