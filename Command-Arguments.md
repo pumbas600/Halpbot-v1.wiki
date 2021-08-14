@@ -29,10 +29,33 @@ HalpBot comes with built-in parsers that handle the most commonly used types.
 | TextChannel    | A text channel specified by _#channel-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(TextChannel.class)`
 | User           | The user specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
 | Member         | The member specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(Member.class)`
-| Default Object Parser | See [this](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments#custom-objects) for more information.
+| Default Object Parser | See [this](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments#custom-objects) for more information
 
 ## Built-In Annotations
 
+### Remaining
+_Supported Types:_ String
+
+Returns the rest of the arguments as a single `String`.
+
+```java
+private final Map<String, String> definitions = new HashMap<>();
+
+@Command(alias = "define", description = "Adds a description for a word to the dictionary")
+public String define(String word, @Remaining String definition) {
+    word = word.toLowerCase(Locale.ROOT);
+    if (this.definitions.containsKey(word))
+        return "That word is already defined in the dictionary as: " + this.definitions.get(word);
+    else {
+        this.definitions.put(word, definition);
+        return "Added the word '" + word + "' to the dictionary";
+    }
+}
+```
+
+### Unrequired
+_Supported Types:_ All
+Marks a parameter as optional. If that parameter is not present, you can specify a default value as a string, this will then be parsed just as though it had been an argument used in the invocation of the command. This default value is null unless specified.  
 
 
 ## Custom Objects
