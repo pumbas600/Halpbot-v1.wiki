@@ -1,6 +1,9 @@
 # Getting Started With HalpBot
 
-_This has been written for HalpBot-Core 1.0.1_
+_This has been written for:_
+* HalpBot-Core 1.0.1
+* Java 11+ 
+* JDA version 4.3.0_285+
 
 ## Contents
 
@@ -67,7 +70,7 @@ public class Bot
 }
 ```
 
-Let's break down what's happening here. Firstly, you're creating a `TokenCommandAdapter` and passing into it the `JDABuilder` and the prefix you want your commands to have. This command adapter is what intercepts messages from JDA and parses them into objects that can be used to call your command method.
+Let's break down what's happening here. Firstly, you're creating a `TokenCommandAdapter` and passing into it the `JDABuilder` with the prefix you want your commands to have. This command adapter is what intercepts messages from JDA and parses them into objects that can be used to call your command method.
 
 Next, we're registering the commands we've made to the command adapter by passing an instance of the class the command methods are within (We'll get to creating commands in a second). You can then build your JDA bot like normal.
 
