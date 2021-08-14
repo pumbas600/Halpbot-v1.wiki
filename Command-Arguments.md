@@ -26,9 +26,9 @@ HalpBot comes with built-in parsers that handle the most commonly used types.
 | List           | Returns `ArrayList`. By default, you need to surround the elements with _[...]_
 | Set            | Returns `HashSet`. By default, you need to surround the elements with _[...]_
 | Arrays         | By default, you need to surround the elements with _[...]_
-| TextChannel    | A text channel specified by _#channel-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
+| TextChannel    | A text channel specified by _#channel-name_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(TextChannel.class)`
 | User           | The user specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
-| Member         | The member specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
+| Member         | The member specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(Member.class)`
 | Default Object Parser | See [this](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments#custom-objects) for more information.
 
 ## Built-In Annotations
