@@ -9,7 +9,7 @@ In HalpBot, method parameters are automatically assumed to be command arguments 
 
 ## Supported Types
 
-HalpBot comes with built-in parsers that handle most commonly used types.
+HalpBot comes with built-in parsers that handle the most commonly used types.
 
 | Type           | Notes
 |----------------|-----------------------------------
