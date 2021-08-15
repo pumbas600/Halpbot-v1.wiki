@@ -112,6 +112,14 @@ _Usage:_ $average 10 6.1 5.3 18.4
 ### Id
 _Supported Types:_ Long/long
 
+Parses the id of the specified type as a `long`. This is useful if you only require the id of one of a `User`, or `Member` as retrieving the actual `User` or `Member` objects can be expensive if they're not cached. The specified type supports: `User`, `Member` and `TextChannel`.
+
+```java
+@Command(alias = "curse", description = "Adds the specified user to the cursed list")
+public String curse(@Id(User.class) long id) {
+
+}
+```
 
 
 ## Custom Objects
