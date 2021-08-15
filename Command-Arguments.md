@@ -54,6 +54,7 @@ public String define(String word, @Remaining String definition) {
     }
 }
 ```
+_Usage:_ $define HalpBot A robust JDA command framework
 
 ### Source
 _Supported Types:_ MessageChannel, TextChannel, PrivateChannel, User (Message Author), Guild, ChannelType
@@ -66,6 +67,7 @@ public String ping(@Source User author) {
     return "Haha... " + author.getAsMention();
 }
 ```
+_Usage:_ $ping
 
 ### Unrequired
 _Supported Types:_ All
@@ -81,6 +83,8 @@ public String ban(@Source Guild guild, User user,
     return user.getName() + " has been banned from the server";
 }
 ```
+_Usage:_ $ban @pumbas600 _or_ $ban @pumbas600 For being too cool
+
 
 ```java
 @Command(alias = "unrequiredDemo")
@@ -88,6 +92,7 @@ public void unrequiredDemo(@Unrequired("[]") List<Double> numbers) {
     // If no numbers are specified, then 'numbers' will be an empty list due to the '[]' in the @Unrequired parameter.
 }
 ```
+_Usage:_ $unrequiredDemo _or_ $unrequiredDemo [1 3 4 5.4 3.1]
 
 ### Implicit
 _Supported Types:_ List, Set, Arrays
