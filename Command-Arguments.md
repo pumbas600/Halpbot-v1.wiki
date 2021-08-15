@@ -107,6 +107,7 @@ public double average(@Implicit List<Double> numbers) {
     return total / numbers.size();
 }
 ```
+_Usage:_ $average 10 6.1 5.3 18.4
 
 ### Id
 _Supported Types:_ Long/long
