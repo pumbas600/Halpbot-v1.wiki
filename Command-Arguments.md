@@ -30,6 +30,8 @@ HalpBot comes with built-in parsers that handle the most commonly used types.
 | User           | The user specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(User.class)`
 | Member         | The member specified by _@username_. Note: For performance reasons, if you just need the id use a `long` annotated with `@Id(Member.class)`
 | Default Object Parser | See [this](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments#custom-objects) for more information
+| MessageReceivedEvent | Returns the `MessageReceivedEvent` that invoked the command
+| AbstractCommandAdapter | Returns the `AbstractCommandAdapter` that the command is registered to
 
 ## Built-In Annotations
 
@@ -53,9 +55,57 @@ public String define(String word, @Remaining String definition) {
 }
 ```
 
+### Source
+_Supported Types:_ MessageChannel, TextChannel, PrivateChannel, User (Message Author), Guild, ChannelType
+
+Retrieves the specified type from the `MessageReceivedEvent` that invoked the command.
+
+```java
+@Command(alias = "ping", description = "Pings the person who calls this command")
+public String ping(@Source User author) {
+    return "Haha... " + author.getAsMention();
+}
+```
+
 ### Unrequired
 _Supported Types:_ All
+
 Marks a parameter as optional. If that parameter is not present, you can specify a default value as a string, this will then be parsed just as though it had been an argument used in the invocation of the command. This default value is null unless specified.  
+
+```java
+@Command(alias = "ban", description = "Bans a user from the discord server", permissions = Permission.BAN_MEMBERS)
+public String ban(@Source Guild guild, User user,
+                  @Remaining @Unrequired("No reason specified") String reason) {
+
+    guild.ban(user, 0).reason(reason).queue();
+    return user.getName() + " has been banned from the server";
+}
+```
+
+```java
+@Command(alias = "unrequiredDemo")
+public void unrequiredDemo(@Unrequired("[]") List<Double> numbers) {
+    // If no numbers are specified, then 'numbers' will be an empty list due to the '[]' in the @Unrequired parameter.
+}
+```
+
+### Implicit
+_Supported Types:_ List, Set, Arrays
+
+Allows you to use `Collections` as arguments when invoking commands without explicitly surrounding the elements with _[...]_. Do note that this is greedy and will keep adding elements to the `Collection` until the next argument being parsed is not of the correct type.
+
+```java
+@Command(alias = "average", description = "Returns the average of the specified numbers")
+public double average(@Implicit List<Double> numbers) {
+    double total = numbers.stream()
+        .reduce(0D, Double::sum);
+    return total / numbers.size();
+}
+```
+
+### Id
+_Supported Types:_ Long/long
+
 
 
 ## Custom Objects
