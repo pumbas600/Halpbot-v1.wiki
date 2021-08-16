@@ -33,10 +33,5 @@ HalpBot comes with built-in parsers that handle the most commonly used types.
 | MessageReceivedEvent | Returns the `MessageReceivedEvent` that invoked the command
 | AbstractCommandAdapter | Returns the `AbstractCommandAdapter` that the command is registered to
 
-## Custom Objects
-
-
 ## Reflections
 
-
-## Custom Type Parsers
