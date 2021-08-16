@@ -1,12 +1,13 @@
 ## Getting Started
 
 * [Installing HalpBot](https://github.com/pumbas600/HalpBot/wiki/Installing-HalpBot)
-* [Creating Your First Command]()
+* [Creating Your First Command](https://github.com/pumbas600/HalpBot/wiki/Creating-Your-First-Command)
 
 ## Commands
 
 * [Built-in Commands]()
-* [Arguments]()
+* [@Command Parameters](https://github.com/pumbas600/HalpBot/wiki/@Command-Parameters)
+* [Arguments](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments)
 * [Annotations]()
 * [Custom Objects]()
 * [Custom TypeParsers]()
