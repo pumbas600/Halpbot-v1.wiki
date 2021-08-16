@@ -35,6 +35,8 @@ HalpBot comes with built-in parsers that handle the most commonly used types.
 
 ## Built-In Annotations
 
+Command arguments can be annotated to adjust how they're parsed by HalpBot.
+
 ### Remaining
 _Supported Types:_ String
 
