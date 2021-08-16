@@ -1,6 +1,6 @@
 _Written for HalpBot-Core-1.0.1_
 
-Command arguments can be annotated to change how they're parsed by HalpBot. Annotations are useful for hiding away and reusing parsing rules and can be easily created as described [here](https://github.com/pumbas600/HalpBot/wiki/Custom-TypeParsers). That being said, HalpBot does comes with a number of built-in annotations as summarised below.
+Command arguments can be annotated to change how they're parsed by HalpBot. Annotations are useful for hiding away and reusing parsing rules and can be easily created using TypeParsers as described [here](https://github.com/pumbas600/HalpBot/wiki/Custom-TypeParsers). That being said, HalpBot does comes with a number of built-in annotations as summarised below.
 
 ## Remaining
 **Supported Types:** String
