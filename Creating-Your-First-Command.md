@@ -70,5 +70,3 @@ public double add(double num1, double num2) {
 When you call the command `$add`, it will automatically try and parse the next two numbers as `doubles` and pass them to the method. If you don't specify two valid numbers, then a help message will automatically be sent in the channel used to call the command. If the two doubles were valid, then this method will automatically be invoked and the sum of those numbers returned.
 
 Pretty neat right?
-
-For more in-depth information regarding command arguments, check out [this](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments).
