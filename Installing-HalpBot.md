@@ -39,3 +39,5 @@ tasks.withType(JavaCompile) {
 ```
 
 And just like that, you're all set to start using HalpBot.
+
+ [Continue to: Creating Your First Command](https://github.com/pumbas600/HalpBot/wiki/Creating-Your-First-Command)
