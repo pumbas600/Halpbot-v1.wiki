@@ -13,6 +13,8 @@
 * [Custom TypeParsers](https://github.com/pumbas600/HalpBot/wiki/Custom-TypeParsers)
 * Slash Commands - **W.I.P.**
 
-## Buttons
+## Utilities
 
-* **W.I.P.**
+* Buttons - **W.I.P.**
+* Pagination - **W.I.P**
+
