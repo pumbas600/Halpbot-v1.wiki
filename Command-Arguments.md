@@ -115,11 +115,21 @@ _Supported Types:_ Long/long
 Parses the id of the specified type as a `long`. This is useful if you only require the id of one of a `User`, or `Member` as retrieving the actual `User` or `Member` objects can be expensive if they're not cached. The specified type supports: `User`, `Member` and `TextChannel`.
 
 ```java
+private final Set<Long> cursedUsers = new HashSet<>();
+
 @Command(alias = "curse", description = "Adds the specified user to the cursed list")
 public String curse(@Id(User.class) long id) {
-
+    this.cursedUsers.add(id);
+    return "They have been cursed!";
 }
 ```
+_Usage:_ $curse @pumbas600
+
+### Unmodifiable 
+_Supported Types:_ List, Set
+
+You can easily make collection arguments unmodifiable, simply by adding the `@Unmodifiable` attribute to it. 
+
 
 
 ## Custom Objects
