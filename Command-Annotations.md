@@ -1,6 +1,8 @@
 _Written for HalpBot-Core-1.0.1_
 
-Command arguments can be annotated to change how they're parsed by HalpBot. Annotations are useful for hiding away and reusing parsing rules and can be easily created using TypeParsers as described [here](https://github.com/pumbas600/HalpBot/wiki/Custom-TypeParsers). That being said, HalpBot does comes with a number of built-in annotations as summarised below.
+Command arguments can be annotated to change how they're parsed by HalpBot. Annotations are useful for hiding away and reusing parsing rules and can be easily created using `TypeParsers` as described [here](https://github.com/pumbas600/HalpBot/wiki/Custom-TypeParsers). That being said, HalpBot does comes with a number of built-in annotations as summarised below.
+
+> A parameter can have as many annotations as you like and be in any order.
 
 ## Remaining
 **Supported Types:** String
@@ -101,3 +103,12 @@ Usage: _$curse @pumbas600_
 **Supported Types:** List, Set
 
 You can easily make collection arguments unmodifiable, simply by adding the `@Unmodifiable` attribute to it. 
+
+### Example:
+```java
+@Command(alias = "unmodifiableDemo", description = "Shows how to use the unmodifiable annotation")
+public void unmodifiableDemo(@Implicit @Unmodifiable List<String> words) {
+    // The list will not be mutable due to the @Unmodifiable annotation. 
+}
+```
+Usage: _$unmodifiableDemo These words will be collected in an unmodifiable list_
