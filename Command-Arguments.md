@@ -112,7 +112,7 @@ _Usage:_ $average 10 6.1 5.3 18.4
 ### Id
 _Supported Types:_ Long/long
 
-Parses the id of the specified type as a `long`. This is useful if you only require the id of one of a `User`, or `Member` as retrieving the actual `User` or `Member` objects can be expensive if they're not cached. The specified type supports: `User`, `Member` and `TextChannel`. Note: JDA doesn't recommend caching their objects as they can become invalidated and no longer able to perform requests.
+Parses the id of the specified type as a `long`. This is useful if you only require the id of one of a `User`, or `Member` as retrieving the actual `User` or `Member` objects can be expensive if they're not cached. The specified type supports: `User`, `Member` and `TextChannel`. Note: JDA doesn't recommend caching their objects as they can become invalidated and no longer able to perform requests. Refer to [here](https://github.com/DV8FromTheWorld/JDA#entity-deletion) for more information.
 
 ```java
 private final Set<Long> cursedUsers = new HashSet<>();
