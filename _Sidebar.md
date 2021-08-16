@@ -8,7 +8,7 @@
 * [Built-in Commands]()
 * [@Command Parameters](https://github.com/pumbas600/HalpBot/wiki/@Command-Parameters)
 * [Arguments](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments)
-* [Annotations]()
+* [Annotations](https://github.com/pumbas600/HalpBot/wiki/Command-Annotations)
 * [Custom Objects]()
 * [Custom TypeParsers]()
 * Slash Commands - **W.I.P.**
