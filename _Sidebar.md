@@ -1,9 +1,9 @@
-# Getting Started
+## Getting Started
 
 * [Installing HalpBot]()
 * [Creating Your First Command]()
 
-# Commands
+## Commands
 
 * [Arguments]()
 * [Annotations]()
