@@ -12,7 +12,7 @@ In HalpBot, method parameters are automatically assumed to be command arguments 
 HalpBot comes with built-in parsers that handle the most commonly used types.
 
 | Type           | Notes
-|----------------|-----------------------------------
+|:---------------|:----------------------------------
 | Byte/byte      |
 | Short/short    |
 | Integer/int    |
