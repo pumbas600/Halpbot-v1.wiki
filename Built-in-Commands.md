@@ -12,6 +12,10 @@ The built-in help command displays helpful information regarding the commands re
 
 Displays an embedded message containing help messages for all the commands registered to the command adapter.
 
+![Halp Command Demo 1](https://i.imgur.com/6Rde6E8.png)
+
 **Halp <commandAlias{String}>**
 
 Displays an embedded message containing help messages for the specified command.
+
+![Halp Command Demo 2](https://i.imgur.com/A9faxv4.png)
