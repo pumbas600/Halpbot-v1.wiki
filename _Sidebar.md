@@ -9,7 +9,7 @@
 * [@Command Parameters](https://github.com/pumbas600/HalpBot/wiki/@Command-Parameters)
 * [Arguments](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments)
 * [Annotations](https://github.com/pumbas600/HalpBot/wiki/Command-Annotations)
-* [Custom Objects]()
+* [Custom Objects](https://github.com/pumbas600/HalpBot/wiki/Custom-Objects)
 * [Custom TypeParsers](https://github.com/pumbas600/HalpBot/wiki/Custom-TypeParsers)
 * Slash Commands - **W.I.P.**
 
