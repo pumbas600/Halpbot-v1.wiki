@@ -90,7 +90,7 @@ parameter in the command method. Let's start by making a command that can sum `V
 @Command(alias = "Sum", description = "Returns the sum of the specified vector3s")
 public Vector3 sum(@Implicit List<Vector3> vectors) {
     return vectors.stream()
-        .reduce(new Vector3(0, 0), Vector3::Add);
+        .reduce(new Vector3(0, 0), Vector3::add);
 }
 ```
 
