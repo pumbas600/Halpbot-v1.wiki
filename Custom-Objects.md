@@ -99,5 +99,6 @@ public Vector3 sum(@Implicit List<Vector3> vectors) {
 ```
 
 Usage: _$sum Vec3[1 3 4] Vec3[1 3] Vec3[5 -1 4]_
+
 Output: _Vector3 = [7.00 5.00 8.00]_
 
