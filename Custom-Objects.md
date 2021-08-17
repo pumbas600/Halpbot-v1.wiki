@@ -74,7 +74,7 @@ public class Vector3 {
     
     @Override
     public String toString() {
-        return String.format("Vector3 = [%.4f %.4f %.4f]", this.x, this.y, this.z);
+        return String.format("Vector3 = [%.2f %.2f %.2f]", this.x, this.y, this.z);
     }
 }
 ```
@@ -83,8 +83,8 @@ Now when a `Vector3` is returned by a command, it will display as _Vector3 = [x 
 
 ## Custom Objects in Action
 
-Now that we've set up our custom object's class, we can now use it in our commands simply be specifying it as a
-parameter in the command method. Let's start by making a command that can sum a number of `Vector3`'s for us.
+Now that we've set up our custom object's class, using them is as simple as specifying it as a 
+parameter in the command method. Let's start by making a command that can sum `Vector3`'s for us.
 
 ```java
 @Command(alias = "Sum", description = "Returns the sum of the specified vector3s")
@@ -94,4 +94,6 @@ public Vector3 sum(@Implicit List<Vector3> vectors) {
 }
 ```
 
-Usage: __.
+Usage: _$sum Vec3[1 3 4] Vec3[1 3] Vec3[5 -1 4]_
+Output: _Vector3 = [7.00 5.00 8.00]_
+
