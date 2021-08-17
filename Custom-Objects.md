@@ -40,6 +40,10 @@ public class Vector3 {
         this.z = z;
     }
     
+    public Vector3 add(Vector3 other) {
+        return new Vector3(this.x + other.x, this.y + other.y, this.z + other.z);
+    }
+
     //... Getters and other methods
 }
 ```
@@ -87,7 +91,7 @@ Now that we've set up our custom object's class, using them is as simple as spec
 parameter in the command method. Let's start by making a command that can sum `Vector3`'s for us.
 
 ```java
-@Command(alias = "Sum", description = "Returns the sum of the specified vector3s")
+@Command(alias = "sum", description = "Returns the sum of the specified vector3s")
 public Vector3 sum(@Implicit List<Vector3> vectors) {
     return vectors.stream()
         .reduce(new Vector3(0, 0), Vector3::add);
