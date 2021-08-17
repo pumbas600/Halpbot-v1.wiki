@@ -52,7 +52,7 @@ can annotate the class with `@CustomParameter("OtherName")`.
 
 ### Example
 ```java
-@CustomParameter("Vec3")
+@CustomParameter(identifier = "Vec3")
 public class Vector3 {
     //...
 }
