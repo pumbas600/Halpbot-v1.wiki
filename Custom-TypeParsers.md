@@ -1,1 +1,1 @@
-To be created
+Due to a small encapsulation bug, this is currently not possible in _HalpBot-Core-1.0.1_
