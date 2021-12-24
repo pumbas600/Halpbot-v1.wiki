@@ -1,5 +1,7 @@
 This property file allows you to configure different aspects of Halpbot. Depending on which [adapters](https://github.com/pumbas600/Halpbot/wiki/Halpbot-Adapters) your bot is using, different properties may be required.
 
+If you don't specify a value for an optional property, a default value will be used.
+
 > **Note:** If your config file is not named `bot-config.properties` and not located at `resources/bot-config.properties` it won't be found by Halpbot
 
 These properties are summarised below:
