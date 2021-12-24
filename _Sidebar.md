@@ -1,7 +1,11 @@
 ## Getting Started
 
 * [Installing HalpBot](https://github.com/pumbas600/HalpBot/wiki/Installing-HalpBot)
+* [Setting Up Your Bot](https://github.com/pumbas600/Halpbot/wiki/Setting-Up-Your-Bot)
 * [Creating Your First Command](https://github.com/pumbas600/HalpBot/wiki/Creating-Your-First-Command)
+
+## Configuration
+* [bot-config.properties](https://github.com/pumbas600/Halpbot/wiki/bot-config.properties)
 
 ## Commands
 
