@@ -14,7 +14,7 @@ These properties are summarised below:
 - *default value*: `nz.pumbas.halpbot.configurations.SimpleDisplayConfiguration`
 - *used by*: `HalpbotCore`
 
-A fully qualified class name for the `DisplayConfiguration` to be used by Halpbot and is used to display messages. Along with the default `SimpleDisplayConfiguration`, which just displays objects directly, there is also `nz.pumbas.halpbot.configurations.EmbedStringsDisplayConfiguration`, which displays any strings as a `MessageEmbed`. 
+A fully qualified class name for the `DisplayConfiguration` to be used by Halpbot and is used to display messages. Along with the default `SimpleDisplayConfiguration` (which just displays objects directly) there is also `nz.pumbas.halpbot.configurations.EmbedStringsDisplayConfiguration`, which displays any strings as a `MessageEmbed`. 
 
 You can use your own custom `DisplayConfiguration` by specifying a class that implements the `DisplayConfiguration` interface.
 
