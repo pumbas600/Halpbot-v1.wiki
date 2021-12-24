@@ -57,7 +57,7 @@ public class DemoBot implements Bot
          * Finally, onCreation(ApplicationContext, HalpbotCore) is called, which can be optionally implemented if 
          * post-initialisation is required.
          */
-        HalpbotBuilder.build(ExampleBot.class, args);
+        HalpbotBuilder.build(DemoBot.class, args);
     }
 
     @Override
@@ -71,4 +71,4 @@ public class DemoBot implements Bot
     }
 }
 ```
-> **Note:** Annotations, like `@UseCommands` are used to activate the different [Halpbot adapters](https://github.com/pumbas600/Halpbot/wiki/Halpbot-Adapters) `ServicePreProcessor`s as they scan the entire classpath during startup, which can add unnecessary overhead if not required.
+> **Note:** Annotations, like `@UseCommands` are used to activate the different [Halpbot adapter's](https://github.com/pumbas600/Halpbot/wiki/Halpbot-Adapters) `ServicePreProcessor`s as they scan the entire classpath during startup, which can add unnecessary overhead if not required.
