@@ -4,6 +4,14 @@ If you don't specify a value for an optional property, a default value will be u
 
 > **Note:** If your config file is not named `bot-config.properties` and not located at `resources/bot-config.properties` it won't be found by Halpbot
 
+## Example Config File
+
+```properties
+usageBuilder=nz.pumbas.halpbot.commands.usage.NameUsageBuilder
+ownerId=111111111111111111
+defaultPrefix=$
+```
+
 These properties are summarised below:
 
 ### displayConfiguration
@@ -41,11 +49,3 @@ tasks.withType(JavaCompile) {
 - *used by*: `CommandAdapter`
 
 The default prefix that should be used by commands unless a guild-specific prefix has been set.
-
-## Example Config File
-
-```properties
-usageBuilder=nz.pumbas.halpbot.commands.usage.NameUsageBuilder
-ownerId=111111111111111111
-defaultPrefix=$
-```
