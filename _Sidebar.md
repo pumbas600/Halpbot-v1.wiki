@@ -13,6 +13,10 @@
   - [@Permission](https://github.com/pumbas600/Halpbot/wiki/Decorators#permission)
   - [@Log](https://github.com/pumbas600/Halpbot/wiki/Decorators#log)
 
+## Actions
+* [Permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions) - **W.I.P**
+
+
 ## Commands
 
 * [Built-in Commands](https://github.com/pumbas600/HalpBot/wiki/Built-in-Commands)
