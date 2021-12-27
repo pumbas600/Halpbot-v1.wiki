@@ -42,7 +42,7 @@ tasks.withType(JavaCompile) {
 
 The default prefix that should be used by commands unless a guild-specific prefix has been set.
 
-### Example Config File
+## Example Config File
 
 ```properties
 usageBuilder=nz.pumbas.halpbot.commands.usage.NameUsageBuilder
