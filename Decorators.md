@@ -1,5 +1,7 @@
 Decorators allow for you to call another method, before invoking the action using the [decorator pattern](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm). In doing so, you can restrict, or modify how the action is called. It's also possible to add multiple decorators to one action, allowing you to extensively enhance the functionality of an action with very little work.
 
+You can annotate the class with decorators if you want the decorator to be applied to all actions within the class. It's important to note that using the same decorator on an action within the class will not override the decorator on the class, instead, **both** decorators will be applied to the action. **Still W.I.P**
+
 Halpbot currently has 3 built-in decorators that can be used on any public method annotated with: `@ButtonAction`, `@Command`, `@CustomParameter`:
 1. [@Cooldown](https://github.com/pumbas600/Halpbot/wiki/Decorators#cooldown)
 2. [@Permission](https://github.com/pumbas600/Halpbot/wiki/Decorators#permission)
@@ -33,6 +35,8 @@ The `@Permission` decorator allows you to specify which [permissions](https://gi
 
 > Permissions allow for role-based restrictions on who can invoke actions. For more information on how they work, including how to create your own permissions refer to the documentation [here](https://github.com/pumbas600/Halpbot/wiki/Permissions).
 
+**Example usages:**
+
 ```java
 @Permission(HalpbotPermissions.GUILD_OWNER)
 @Command(description = "Tests the @Permission decorator")
@@ -51,5 +55,27 @@ public String permission() {
 
 ### @Log
 
+The `@Log` decorator specifies that an action should be logged whenever it is invoked, allowing for you to easily keep a record of who is using the actions. You also have the option to change the logging level used when logging. By default, this is `DEBUG`.
 
+**Example usages:**
+
+```java
+@Log
+@Command(description = "Tests the @Log decorator")
+public String log() {
+    return "This command is logged when it is invoked";
+}
+```
+
+```java
+@Log(LogLevel.INFO)
+@Command(description = "Tests the @Log decorator")
+public String log() {
+    return "This command is logged when it is invoked";
+}
+```
+When invoked, this causes the following to be logged:
+```
+12:22:44.895 [ inWS-ReadThread] @ 17652 -> n.p.h.decorators.log.LogDecorator      INFO  - [Bot Testing][general] pumbas600#7051 has invoked the action HalpbotCommands#log() 
+```
 
