@@ -7,6 +7,25 @@ Halpbot currently has 3 built-in decorators that can be used on any public metho
 
 ### @Cooldown
 
-This decorator allows you to specify a period of time that a user must wait before being able to invoke an action again. If the user is still cooling down it will display a `MessageEmbed` telling you how many seconds you have to wait before you can use the action again.
+This decorator allows you to specify a period of time that a user must wait before being able to invoke an action again. If the user is still cooling down it will temporarily display a `MessageEmbed` telling you how many seconds you have to wait before you can use the action again.
+
+**Example usages:**
+
+```java
+@Cooldown(duration = @Duration(30))
+@Command(description = "Tests the @Cooldown decorator")
+public String cooldown() {
+    return "This command has a 30 second cooldown!";
+}
+```
+
+```java
+@Cooldown(duration = @Duration(value = 1, unit = ChronoUnit.MINUTES))
+@Command(description = "Tests the @Cooldown decorator")
+public String cooldown() {
+    return "This command has a 1 minute cooldown!";
+}
+```
+
 
 
