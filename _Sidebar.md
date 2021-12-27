@@ -8,7 +8,10 @@
 * [bot-config.properties](https://github.com/pumbas600/Halpbot/wiki/bot-config.properties)
 
 ## Decorators
-* [Action Decorators](https://github.com/pumbas600/Halpbot/wiki/Action-Decorators)
+* [Decorators](https://github.com/pumbas600/Halpbot/wiki/Decorators)
+  - [@Cooldown](https://github.com/pumbas600/Halpbot/wiki/Decorators#cooldown)
+  - [@Permission](https://github.com/pumbas600/Halpbot/wiki/Decorators#permission)
+  - [@Log](https://github.com/pumbas600/Halpbot/wiki/Decorators#log)
 
 ## Commands
 
