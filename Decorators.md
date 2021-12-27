@@ -31,7 +31,7 @@ public String cooldown() {
 
 The `@Permission` decorator allows you to specify which [permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions) a user must have if they want to invoke an action. If the user does not have **all** the specified permissions, then the action won't be invoked and a `MessageEmbed` will be temporarily displayed informing you that you lack the permissions to use the action.
 
-> Permissions allow for role-based restrictions on who can invoke actions. For more information on how they work, refer to [this](https://github.com/pumbas600/Halpbot/wiki/Permissions) documentation.
+> Permissions allow for role-based restrictions on who can invoke actions. For more information on how they work, including how to create your own permissions refer to the documentation [here](https://github.com/pumbas600/Halpbot/wiki/Permissions).
 
 ```java
 @Permission(HalpbotPermissions.GUILD_OWNER)
