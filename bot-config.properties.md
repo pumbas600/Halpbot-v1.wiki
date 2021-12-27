@@ -12,7 +12,7 @@ ownerId=111111111111111111
 defaultPrefix=$
 ```
 
-These properties are summarised below:
+The various config properties are summarised below:
 
 ### displayConfiguration
 - *default value*: `nz.pumbas.halpbot.configurations.SimpleDisplayConfiguration`
