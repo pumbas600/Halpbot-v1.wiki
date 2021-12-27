@@ -7,6 +7,9 @@
 ## Configuration
 * [bot-config.properties](https://github.com/pumbas600/Halpbot/wiki/bot-config.properties)
 
+## Decorators
+* [Action Decorators](https://github.com/pumbas600/Halpbot/wiki/Action-Decorators)
+
 ## Commands
 
 * [Built-in Commands](https://github.com/pumbas600/HalpBot/wiki/Built-in-Commands)
