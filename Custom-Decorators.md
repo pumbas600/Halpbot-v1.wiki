@@ -7,13 +7,22 @@ It is possible to override the built-in decorators by binding a custom implement
 **Example: Overriding the @Log decorator**
 
 The basic format any custom-decorators is like so:
+<details>
+<summary>Show Imports</summary>
+<p>
+
 ```java
 import org.dockbox.hartshorn.core.annotations.inject.Binds;
 import org.dockbox.hartshorn.core.annotations.inject.Bound;
 
 import nz.pumbas.halpbot.actions.invokable.ActionInvokable;
 import nz.pumbas.halpbot.actions.invokable.InvocationContext;
+```
 
+</p>
+</details>
+
+```java
 // @Binds indicates that this implementation defines the LogDecorator and should be used in the factory rather than the default
 // LogDecorator due to the higher priority
 @Binds(value = LogDecorator.class, priority = 0)
