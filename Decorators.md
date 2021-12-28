@@ -2,7 +2,7 @@ Decorators allow for you to call another method, before invoking the action usin
 
 Annotating the class itself with decorators causes them to be applied to all actions within the class. It's important to note that using the same decorator on an action within the class will not override the decorator on the class, instead, **both** decorators will be applied to the action. **Still W.I.P**
 
-Halpbot currently has 3 built-in decorators that can be used on any public method annotated with: `@ButtonAction`, `@Command`, `@CustomParameter`:
+Halpbot currently has 3 built-in decorators that can be used on any public method annotated with: `@ButtonAction`, `@Command` or `@CustomParameter`:
 1. [@Cooldown](https://github.com/pumbas600/Halpbot/wiki/Decorators#cooldown)
 2. [@Permission](https://github.com/pumbas600/Halpbot/wiki/Decorators#permission)
 3. [@Log](https://github.com/pumbas600/Halpbot/wiki/Decorators#log)
