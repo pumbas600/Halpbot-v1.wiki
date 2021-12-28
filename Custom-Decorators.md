@@ -45,13 +45,22 @@ In this custom decorator, we can then override any of the `ActionInvokable<C>` m
 
 > Note: Actions aren't limited to message commands, such as buttons, so it's important to check the instance of the event rather than just calling `HalpbotEvent#event(Class<?>)` unless you're entirely certain. 
 
+<details>
+<summary>Show Imports</summary>
+<p>
+
 ```java
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
+
 import org.dockbox.hartshorn.core.domain.Exceptional;
+
 import nz.pumbas.halpbot.events.HalpbotEvent;
+```
 
-//...
+</p>
+</details>
 
+```java
 @Override
 public <R> Exceptional<R> invoke(C invocationContext) {
     HalpbotEvent halpbotEvent = invocationContext.halpbotEvent();
