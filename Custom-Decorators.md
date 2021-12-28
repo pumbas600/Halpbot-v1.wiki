@@ -182,14 +182,14 @@ import nz.pumbas.halpbot.utilities.LogLevel;
 </details>
 
 ```java
-// Bind the TimeDecorator to this implementation so that the factory knows to instantiate this
+// Bind the TimeDecorator to this instance so that the factory knows to instantiate this
 @Binds(TimeDecorator.class)
 public class TimeDecorator<C extends InvocationContext> extends ActionInvokableDecorator<C>
 {
     private final LogLevel logLevel;
 
     // Its important that you're @Bound constructor contains the ActionInvokable and the annotation so that
-    // it can be used by the factory. If this doesn't match, an exception will be thrown during startup
+    // it can be used by the constructor. If this doesn't match, an exception will be thrown during startup
     @Bound
     public TimeDecorator(ActionInvokable<C> actionInvokable, Time time) {
         super(actionInvokable);
@@ -201,9 +201,9 @@ public class TimeDecorator<C extends InvocationContext> extends ActionInvokableD
         OffsetDateTime start = OffsetDateTime.now();
         Exceptional<R> result = super.invoke(invocationContext);
 
-        double ms = start.until(OffsetDateTime.now(), ChronoUnit.NANOS) / 1000D;
-        this.logLevel.log(invocationContext.applicationContext(),
-                "Invoked [%s] in %.2fms".formatted(this.executable().qualifiedName(), ms));
+        double us = start.until(OffsetDateTime.now(), ChronoUnit.NANOS) / 1000D;
+        this.logLevel.log(invocationContext.applicationContext(), "Invoked [%s] %s in %.2fμs"
+                .formatted(this.executable().qualifiedName(), result.caught() ? "Unsuccessfully" : "Successfully", us));
 
         return result;
     }
@@ -259,6 +259,7 @@ public String time(int limit) {
 ```
 When invoked, we get the following in the console:
 ```
-17:35:56.450 [ inWS-ReadThread] @ 4604 -> n.pumbas.halpbot.utilities.LogLevel    INFO  - Invoked [HalpbotCommands#time(int)] in 2992.30ms
+21:17:08.999 [ inWS-ReadThread] @ 16220 -> n.p.h.decorators.time.TimeDecorator    INFO  - Invoked [HalpbotCommands#time(int)] Unsuccessfully in 673.30μs
+21:19:28.722 [ inWS-ReadThread] @ 16220 -> n.p.h.decorators.time.TimeDecorator    INFO  - Invoked [HalpbotCommands#time(int)] Successfully in 3000.20μs 
 ```
 
