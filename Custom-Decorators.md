@@ -77,7 +77,7 @@ public <R> Exceptional<R> invoke(C invocationContext) {
 }
 ```
 
-With this new decorator, when this command is invoked, you get the following logged in the console:
+With the new decorator, when this command is invoked, you get the following logged in the console:
 ```java
 @Log(LogLevel.INFO)
 @Command(description = "Tests the @Log decorator")
@@ -86,8 +86,8 @@ public String log() {
 }
 ```
 ```
-16:08:51.008 [ inWS-ReadThread] @ 13236 -> n.p.halpbot.decorators.log.LogLevel    INFO  - [MessageReceivedEvent] $log 
-16:08:51.009 [ inWS-ReadThread] @ 13236 -> n.p.halpbot.decorators.log.LogLevel    INFO  - [Bot Testing][general] pumbas600#7051 has invoked the action HalpbotCommands#log() 
+20:28:11.307 [ inWS-ReadThread] @ 17272 -> n.p.h.d.log.CustomLogDecorator         INFO  - [MessageReceivedEvent] $log 
+20:28:11.308 [ inWS-ReadThread] @ 17272 -> n.p.h.decorators.log.LogDecorator      INFO  - [Bot Testing][general] pumbas600#7051 has invoked the action HalpbotCommands#log()
 ```
 
 If you wanted to avoid invoking the overridden decorator (Instead just calling the actual action itself - or the next decorator if there are multiple on the action) then you can do this by calling it via the decorated `ActionInvokable<C>` like so:
