@@ -12,6 +12,9 @@
   - [@Cooldown](https://github.com/pumbas600/Halpbot/wiki/Decorators#cooldown)
   - [@Permission](https://github.com/pumbas600/Halpbot/wiki/Decorators#permission)
   - [@Log](https://github.com/pumbas600/Halpbot/wiki/Decorators#log)
+* [Custom Decorators](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators)
+  - [Overriding Decorators](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#overriding-decorators)
+  - [Creating Decorators](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#creating-decorators)
 
 ## Actions
 * [Permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions) - **W.I.P**
