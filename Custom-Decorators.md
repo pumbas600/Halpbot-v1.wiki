@@ -90,7 +90,7 @@ public String log() {
 16:08:51.009 [ inWS-ReadThread] @ 13236 -> n.p.halpbot.decorators.log.LogLevel    INFO  - [Bot Testing][general] pumbas600#7051 has invoked the action HalpbotCommands#log() 
 ```
 
-If you wanted to avoid invoking the overridden decorator (Instead of calling the actual action itself - or the next decorator if there are multiple on the action) then you can do this by calling it via the decorated `ActionInvokable<C>` like so:
+If you wanted to avoid invoking the overridden decorator (Instead just calling the actual action itself - or the next decorator if there are multiple on the action) then you can do this by calling it via the decorated `ActionInvokable<C>` like so:
 
 ```java
 return this.actionInvokable().invoke(invocationContext);
