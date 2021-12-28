@@ -8,6 +8,12 @@ It is possible to override the built-in decorators by binding a custom implement
 
 The basic format any custom-decorators is like so:
 ```java
+import org.dockbox.hartshorn.core.annotations.inject.Binds;
+import org.dockbox.hartshorn.core.annotations.inject.Bound;
+
+import nz.pumbas.halpbot.actions.invokable.ActionInvokable;
+import nz.pumbas.halpbot.actions.invokable.InvocationContext;
+
 // @Binds indicates that this implementation defines the LogDecorator and should be used in the factory rather than the default
 // LogDecorator due to the higher priority
 @Binds(value = LogDecorator.class, priority = 0)
@@ -29,6 +35,12 @@ In this custom decorator, we can then override any of the `ActionInvokable<C>` m
 > Note: Actions aren't limited to message commands, such as buttons, so it's important to check the instance of the event rather than just calling `HalpbotEvent#event(Class<?>)` unless you're entirely certain. 
 
 ```java
+import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
+import org.dockbox.hartshorn.core.domain.Exceptional;
+import nz.pumbas.halpbot.events.HalpbotEvent;
+
+//...
+
 @Override
 public <R> Exceptional<R> invoke(C invocationContext) {
     HalpbotEvent halpbotEvent = invocationContext.halpbotEvent();
@@ -45,7 +57,7 @@ public <R> Exceptional<R> invoke(C invocationContext) {
 }
 ```
 
-With this new decorator, when the following command is called, you get the following logged in the console:
+With this new decorator, when this command is invoked, you get the following logged in the console:
 ```java
 @Log(LogLevel.INFO)
 @Command(description = "Tests the @Log decorator")
