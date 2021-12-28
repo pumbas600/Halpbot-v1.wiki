@@ -81,3 +81,10 @@ public <R> Exceptional<R> invoke(C invocationContext) {
     return Exceptional.of(new ExplainedException("You do not have permission to use this command"));
 }
 ```
+
+## Creating Decorators
+
+To create your own decorators, you need 3 things:
+1. An annotation, annotated with `@Decorator`.
+2. A decorator that extends `ActionInvokableDecorator` and has a `@Bound` constructor which takes in an `ActionInvokable` and the annotation you just created.
+3. A decorator factory that is used to dynamically instantiate your decorator.
