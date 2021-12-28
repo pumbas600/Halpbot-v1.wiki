@@ -76,6 +76,6 @@ public String log() {
 ```
 When invoked, this causes the following to be logged:
 ```
-12:22:44.895 [ inWS-ReadThread] @ 17652 -> n.p.h.decorators.log.LogDecorator      INFO  - [Bot Testing][general] pumbas600#7051 has invoked the action HalpbotCommands#log() 
+16:08:51.009 [ inWS-ReadThread] @ 13236 -> n.p.halpbot.decorators.log.LogLevel    INFO  - [Bot Testing][general] pumbas600#7051 has invoked the action HalpbotCommands#log()
 ```
 
