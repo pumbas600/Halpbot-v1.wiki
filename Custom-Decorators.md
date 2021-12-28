@@ -2,11 +2,12 @@ As Halpbot is built using [Hartshorn](https://github.com/GuusLieben/Hartshorn), 
 
 # Overriding Decorators
 
-It is possible to override the built-in decorators by binding a custom implementation with a higher priority than the default implementation. All Halpbot default implementations use a priority of -1, so any priority of 0+ will be used preferentially when constructing the decorator. It's important to note that all decorators must have a `@Bound` constructor of an `ActionInvokable<C>` and the decorator annotation.
+It's possible to override the built-in decorators by binding a custom implementation with a higher priority than the default implementation. All implementations in Halpbot use a priority of -1, so a priority of 0+ will be used preferentially when constructing the decorator.
 
 ## Example: Overriding the @Log decorator
 
-The basic format of any decorator is like this:
+The basic format of any decorator can be seen below:
+
 <details>
 <summary>Show Imports</summary>
 <p>
@@ -43,8 +44,6 @@ In this custom decorator, we can then override any of the `ActionInvokable<C>` m
 
 **TIP:** In IntelliJ it's possible to bring up all the overridable methods using `CTRL + O` (`⌃ O` for MacOS)
 
-> Note: Actions aren't limited to message commands, such as buttons, so it's important to check the instance of the event rather than just calling `HalpbotEvent#event(Class<?>)` unless you're entirely certain. 
-
 <details>
 <summary>Show Imports</summary>
 <p>
@@ -77,7 +76,7 @@ public <R> Exceptional<R> invoke(C invocationContext) {
 }
 ```
 
-With the new decorator, when this command is invoked, you get the following logged in the console:
+With this custom log decorator, when the command below is invoked, you get the following logged in the console:
 ```java
 @Log(LogLevel.INFO)
 @Command(description = "Tests the @Log decorator")
@@ -90,10 +89,10 @@ public String log() {
 20:28:11.308 [ inWS-ReadThread] @ 17272 -> n.p.h.decorators.log.LogDecorator      INFO  - [Bot Testing][general] pumbas600#7051 has invoked the action HalpbotCommands#log()
 ```
 
-If you wanted to avoid invoking the overridden decorator (Instead just calling the actual action itself - or the next decorator if there are multiple on the action) then you can do this by calling it via the decorated `ActionInvokable<C>` like so:
+From the console, you can see that `super.invoke(invocationContext)` caused the overridden decorator to be called. If you wanted to avoid this and instead just calling the actual action itself - or the next decorator if there are multiple on the action, then you can do this by calling it via the decorated `ActionInvokable` like so:
 
 ```java
-return this.actionInvokable().invoke(invocationContext);
+this.actionInvokable().invoke(invocationContext);
 ```
 
 ## ExplainedException
