@@ -1,6 +1,6 @@
 Decorators allow for you to call another method, before invoking the action using the [decorator pattern](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm). In doing so, you can restrict, or modify how the action is called. It's also possible to add multiple decorators to one action, allowing you to extensively enhance the functionality of an action with very little work.
 
-You can annotate the class with decorators if you want the decorator to be applied to all actions within the class. It's important to note that using the same decorator on an action within the class will not override the decorator on the class, instead, **both** decorators will be applied to the action. **Still W.I.P**
+Annotating the class itself with decorators causes them to be applied to all actions within the class. It's important to note that using the same decorator on an action within the class will not override the decorator on the class, instead, **both** decorators will be applied to the action. **Still W.I.P**
 
 Halpbot currently has 3 built-in decorators that can be used on any public method annotated with: `@ButtonAction`, `@Command`, `@CustomParameter`:
 1. [@Cooldown](https://github.com/pumbas600/Halpbot/wiki/Decorators#cooldown)
@@ -12,6 +12,21 @@ Halpbot currently has 3 built-in decorators that can be used on any public metho
 This decorator allows you to specify a period of time that a user must wait before being able to invoke an action again. If the user is still cooling down it will temporarily display a `MessageEmbed` telling you how many seconds you have to wait before you can use the action again.
 
 **Example usages:**
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import java.time.temporal.ChronoUnit;
+
+import nz.pumbas.halpbot.actions.annotations.Cooldown;
+import nz.pumbas.halpbot.commands.annotations.Command;
+import nz.pumbas.halpbot.utilities.Duration;
+```
+
+</p>
+</details>
 
 ```java
 @Cooldown(duration = @Duration(30))
@@ -37,6 +52,19 @@ The `@Permission` decorator allows you to specify which [permissions](https://gi
 
 **Example usages:**
 
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import nz.pumbas.halpbot.commands.annotations.Command;
+import nz.pumbas.halpbot.permissions.HalpbotPermissions;
+import nz.pumbas.halpbot.permissions.Permission;
+```
+
+</p>
+</details>
+
 ```java
 @Permission(HalpbotPermissions.GUILD_OWNER)
 @Command(description = "Tests the @Permission decorator")
@@ -58,6 +86,19 @@ public String permission() {
 The `@Log` decorator specifies that an action should be logged whenever it is invoked, allowing for you to easily keep a record of who is using the actions. You also have the option to change the logging level used when logging. By default, this is `DEBUG`.
 
 **Example usages:**
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import nz.pumbas.halpbot.commands.annotations.Command;
+import nz.pumbas.halpbot.decorators.log.Log;
+import nz.pumbas.halpbot.utilities.LogLevel;
+```
+
+</p>
+</details>
 
 ```java
 @Log
