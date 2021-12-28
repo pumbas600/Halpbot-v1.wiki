@@ -32,6 +32,8 @@ public class CustomLogDecorator<C extends InvocationContext> extends LogDecorato
 
 In this custom decorator, we can then override any of the `ActionInvokable<C>` methods. In this case, let's override the `Invoke(C invocationContext)` method and make it log the exact message sent (Assuming that the action was invoked using a `MessageReceivedEvent`).
 
+**TIP:** In IntelliJ it's possible to bring up all the overridable methods using `CTRL + O` (`⌃ O` for MacOS)
+
 > Note: Actions aren't limited to message commands, such as buttons, so it's important to check the instance of the event rather than just calling `HalpbotEvent#event(Class<?>)` unless you're entirely certain. 
 
 ```java
