@@ -4,7 +4,7 @@ As Halpbot is built using [Hartshorn](https://github.com/GuusLieben/Hartshorn), 
 
 It is possible to override the built-in decorators by binding a custom implementation with a higher priority than the default implementation. All Halpbot default implementations use a priority of -1, so any priority of 0+ will be used preferentially when constructing the decorator. It's important to note that all decorators must have a `@Bound` constructor of an `ActionInvokable<C>` and the decorator annotation.
 
-**Example: Overriding the @Log decorator**
+### Example: Overriding the @Log decorator
 
 The basic format any custom-decorators is like so:
 <details>
@@ -120,3 +120,123 @@ To create your own decorators, you need 3 things:
 1. An annotation, annotated with `@Decorator`.
 2. A decorator that extends `ActionInvokableDecorator` and has a `@Bound` constructor which takes in an `ActionInvokable` and the annotation you just created.
 3. A decorator factory that is used to dynamically instantiate your decorator.
+
+### Example: @Time decorator
+
+**1. Creating the annotation**
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+import nz.pumbas.halpbot.decorators.Decorator;
+import nz.pumbas.halpbot.utilities.LogLevel;
+```
+
+</p>
+</details>
+
+```java
+@Target({ElementType.METHOD, ElementType.TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Time
+{
+    LogLevel value() default LogLevel.INFO;
+}
+```
+
+> Note: We'll have to come back and add the `@Decorator` annotation after we've created the factory
+
+**2. Creating the decorator**
+
+Decorators can be created by extending the `ActionInvokableDecorator` class. They must also be annotated with `@Bind` with the decorator class name, meaning it will be used to instantiate the decorator in the factory. Finally, you must have a constructor that takes in an `ActionInvokable` and the decorator annotation in that order, as this is the generic factory constructor defined.
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import org.dockbox.hartshorn.core.annotations.inject.Binds;
+import org.dockbox.hartshorn.core.annotations.inject.Bound;
+import org.dockbox.hartshorn.core.domain.Exceptional;
+
+import java.time.OffsetDateTime;
+import java.time.temporal.ChronoUnit;
+
+import nz.pumbas.halpbot.actions.invokable.ActionInvokable;
+import nz.pumbas.halpbot.actions.invokable.ActionInvokableDecorator;
+import nz.pumbas.halpbot.actions.invokable.InvocationContext;
+import nz.pumbas.halpbot.utilities.LogLevel;
+```
+
+</p>
+</details>
+
+```java
+// Bind the TimeDecorator to this instance so that the factory knows to instantiate this
+@Binds(TimeDecorator.class)
+public class TimeDecorator<C extends InvocationContext> extends ActionInvokableDecorator<C>
+{
+    private final LogLevel logLevel;
+
+    // Its important that you're @Bound constructor contains the ActionInvokable and the annotation so that
+    // it can be used by the constructor. If this doesn't match, an exception will be thrown during startup
+    @Bound
+    public TimeDecorator(ActionInvokable<C> actionInvokable, Time time) {
+        super(actionInvokable);
+        this.logLevel = time.value();
+    }
+
+    @Override
+    public <R> Exceptional<R> invoke(C invocationContext) {
+        OffsetDateTime start = OffsetDateTime.now();
+        Exceptional<R> result = super.invoke(invocationContext);
+
+        double ms = start.until(OffsetDateTime.now(), ChronoUnit.NANOS) / 1000D;
+        this.logLevel.log(invocationContext.applicationContext(),
+                "Invoked [%s] in %.2fms".formatted(this.executable().qualifiedName(), ms));
+
+        return result;
+    }
+}
+```
+
+**3. Creating the factory**
+
+Finally, you need to create an interface implementing `ActionInvokableDecoratorFactory<YourDecoratorClass, YourDecoratorAnnotation>`, and override the `decorate` method. This specifically types the factory and allows it to be properly bound to your decorator.
+
+> Note: Behind the scenes, Hartshorn automatically proxies the interface such that it creates the appropriate implementation using the matching constructor. For more information, refer to [this](https://hartshorn.dockbox.org/core/factory/) documentation.
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import org.dockbox.hartshorn.core.annotations.Factory;
+import org.dockbox.hartshorn.core.annotations.stereotype.Service;
+
+import nz.pumbas.halpbot.actions.invokable.ActionInvokable;
+import nz.pumbas.halpbot.decorators.ActionInvokableDecoratorFactory;
+```
+
+</p>
+</details>
+
+```java
+@Service
+public interface TimeDecoratorFactory extends ActionInvokableDecoratorFactory<TimeDecorator<?>, Time>
+{
+    @Factory
+    @Override
+    TimeDecorator<?> decorate(ActionInvokable<?> element, Time annotation);
+}
+```
+
+**Finishing touches**
+
