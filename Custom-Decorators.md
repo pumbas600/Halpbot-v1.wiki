@@ -1,8 +1,8 @@
-As Halpbot is built using [Hartshorn](https://github.com/GuusLieben/Hartshorn), it's very easy to override the built-in decorators or to create entirely new decorators.
+As Halpbot is built using [Hartshorn's](https://github.com/GuusLieben/Hartshorn) dependency injection, it's very easy to override the built-in decorators or to create entirely new decorators as the services responsible for decorating actions are independent of the specific implementations.
 
 # Overriding Decorators
 
-It's possible to override the built-in decorators by binding a custom implementation with a higher priority than the default implementation. All implementations in Halpbot use a priority of -1, so a priority of 0+ will be used preferentially when constructing the decorator.
+It's possible to override the built-in decorators by binding a custom implementation with a higher priority than the default implementation. All implementations in Halpbot use a priority of -1, so a priority of 0+ will be used preferentially when constructing the decorator. This will make more sense in the examples below.
 
 ## Example: Overriding the @Log decorator
 
@@ -40,9 +40,9 @@ public class CustomLogDecorator<C extends InvocationContext> extends LogDecorato
 }
 ```
 
-In this custom decorator, we can then override any of the `ActionInvokable<C>` methods. In this case, let's override the `Invoke(C invocationContext)` method and make it log the exact message sent (Assuming that the action was invoked using a `MessageReceivedEvent`).
+In this custom decorator, we can then override any of the `ActionInvokable<C>` methods. In this case, let's override the `Invoke(C invocationContext)` method and make it log the message received (Assuming that the action was invoked using a `MessageReceivedEvent`).
 
-**TIP:** In IntelliJ it's possible to bring up all the overridable methods using `CTRL + O` (`⌃ O` for MacOS)
+**TIP:** In IntelliJ it's possible to bring up all the overridable methods using `CTRL + O` (`⌃ O` for MacOS).
 
 <details>
 <summary>Show Imports</summary>
@@ -97,7 +97,7 @@ this.actionInvokable().invoke(invocationContext);
 
 ## ExplainedException
 
-Sometimes, like in `@Cooldown` and `@Permission`, you don't want to invoke the action at all if certain conditions aren't met, however, you still want to display a message to the user informing them the reason why the action wasn't performed. In these situations, you can return an `Exceptional` containing an `ExplainedException` with any object and it will be displayed temporarily. 
+Sometimes, like in `@Cooldown` and `@Permission`, you don't want to invoke the action at all if certain conditions aren't met. However, you may still want to display a message to the user informing them of the reason why the action wasn't performed. In these situations, you can return an [`Exceptional`](https://github.com/GuusLieben/Hartshorn/wiki/Exceptional) containing an `ExplainedException` with any object and it will be displayed temporarily. 
 
 For example, consider this snippet from the `PermissionDecorator`:
 
@@ -122,9 +122,9 @@ To create your own decorators, you need 3 things:
 
 ## Example: @Time decorator
 
-### 1. Creating the annotation
+### 1. The annotation
 
-You'll get an error with this as we haven't created the `TimeDecoratorFactory` yet, but we'll get to that in a second.
+The first thing which needs to be done is to create an annotation that will be used to apply the decorator to actions. You'll notice that you get an error with this as we haven't created the `TimeDecoratorFactory` yet, but we'll get to that in a second.
 
 <details>
 <summary>Show Imports</summary>
@@ -156,9 +156,9 @@ public @interface Time
 
 > Note: The order `FIRST` means that this decoration will be called first, before any others that may be present on the action. In this situation, this enables it to time both the action and the decorators.
 
-### 2. Creating the decorator
+### 2. The decorator
 
-Decorators can be created by extending the `ActionInvokableDecorator` class. They must also be annotated with `@Bind` with the decorator class name, meaning it will be used to instantiate the decorator in the factory. Finally, you must have a constructor that takes in an `ActionInvokable` and the decorator annotation in that order, as this is the generic factory constructor defined.
+Decorators can be created by extending the `ActionInvokableDecorator` class. They must also be annotated with `@Bind` with the decorator class name, meaning this class will be used to instantiate the decorator in the factory. Finally, you must have a constructor that takes in an `ActionInvokable` and the decorator annotation in that order, as this is the generic factory constructor defined.
 
 <details>
 <summary>Show Imports</summary>
@@ -182,7 +182,7 @@ import nz.pumbas.halpbot.utilities.LogLevel;
 </details>
 
 ```java
-// Bind the TimeDecorator to this instance so that the factory knows to instantiate this
+// Bind the TimeDecorator to this class so that the factory knows to instantiate this
 @Binds(TimeDecorator.class)
 public class TimeDecorator<C extends InvocationContext> extends ActionInvokableDecorator<C>
 {
@@ -201,6 +201,7 @@ public class TimeDecorator<C extends InvocationContext> extends ActionInvokableD
         OffsetDateTime start = OffsetDateTime.now();
         Exceptional<R> result = super.invoke(invocationContext);
 
+        // Measure the time in micro-seconds between now and before the action was invoked to see how long it took
         double us = start.until(OffsetDateTime.now(), ChronoUnit.NANOS) / 1000D;
         this.logLevel.log(invocationContext.applicationContext(), "Invoked [%s] %s in %.2fμs"
                 .formatted(this.executable().qualifiedName(), result.caught() ? "Unsuccessfully" : "Successfully", us));
@@ -210,11 +211,11 @@ public class TimeDecorator<C extends InvocationContext> extends ActionInvokableD
 }
 ```
 
-### 3. Creating the factory
+### 3. The factory
 
-Finally, you need to create an interface implementing `ActionInvokableDecoratorFactory<YourDecoratorClass, YourDecoratorAnnotation>`, and override the `decorate` method. By explicitly typing the factory, this allows it to be properly bound to your decorator. Halpbot uses the generic `ActionInvokableDecoratorFactory` interface so that it can use the factory, independently of any specific implementation.
+Finally, you need to create an interface implementing `ActionInvokableDecoratorFactory<YourDecoratorClass, YourDecoratorAnnotation>`, and override the `decorate` method. Overriding this method allows you to add the `@Factory` annotation, enabling it to be registered and bound to your decorator. Halpbot uses the generic `ActionInvokableDecoratorFactory` interface so that it can use the factory independently of any specific implementation.
 
-> Note: Behind the scenes, Hartshorn automatically proxies the interface with an implementation that creates an instance of the return type using the matching constructor. For more information, refer to [this](https://hartshorn.dockbox.org/core/factory/) documentation.
+> Note: Behind the scenes, Hartshorn automatically proxies the interface with an implementation that creates an instance of the return type using the matching constructor. If no matching constructor is found, an exception will be thrown during initialisation. For more information, refer to [this](https://hartshorn.dockbox.org/core/factory/) documentation.
 
 <details>
 <summary>Show Imports</summary>
@@ -249,11 +250,10 @@ With the decorator now completely set up, it can be used anywhere a built-in dec
 @Command(description = "Tests the @Time decorator")
 public String time(int limit) {
     double sum = 0;
-    // Some expensive action:
+    // Some expensive action
     for (int i = 0; i < limit; i++) {
         sum += Math.sqrt(i);
     }
-
     return "Action complete!";
 }
 ```
