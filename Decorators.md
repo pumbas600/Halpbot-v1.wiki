@@ -7,7 +7,7 @@ Halpbot currently has 3 built-in decorators that can be used on any public metho
 2. [@Permission](https://github.com/pumbas600/Halpbot/wiki/Decorators#permission)
 3. [@Log](https://github.com/pumbas600/Halpbot/wiki/Decorators#log)
 
-### @Cooldown
+## @Cooldown
 
 This decorator allows you to specify a period of time that a user must wait before being able to invoke an action again. If the user is still cooling down it will temporarily display a `MessageEmbed` telling you how many seconds you have to wait before you can use the action again.
 
@@ -44,7 +44,7 @@ public String cooldown() {
 }
 ```
 
-### @Permission
+## @Permission
 
 The `@Permission` decorator allows you to specify which [permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions) a user must have if they want to invoke an action. If the user does not have **all** the specified permissions, then the action won't be invoked and a `MessageEmbed` will be temporarily displayed informing you that you lack the permissions to use the action.
 
@@ -81,7 +81,7 @@ public String permission() {
 }
 ```
 
-### @Log
+## @Log
 
 The `@Log` decorator specifies that an action should be logged whenever it is invoked, allowing for you to easily keep a record of who is using the actions. You also have the option to change the logging level used when logging. By default, this is `DEBUG`.
 
