@@ -125,6 +125,8 @@ To create your own decorators, you need 3 things:
 
 ### 1. Creating the annotation
 
+You'll get an error with this as we haven't created the `TimeDecoratorFactory` yet, but we'll get to that in a second.
+
 <details>
 <summary>Show Imports</summary>
 <p>
@@ -136,6 +138,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 import nz.pumbas.halpbot.decorators.Decorator;
+import nz.pumbas.halpbot.decorators.Order;
 import nz.pumbas.halpbot.utilities.LogLevel;
 ```
 
@@ -143,6 +146,7 @@ import nz.pumbas.halpbot.utilities.LogLevel;
 </details>
 
 ```java
+@Decorator(value = TimeDecoratorFactory.class, order = Order.FIRST)
 @Target({ElementType.METHOD, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Time
@@ -151,7 +155,7 @@ public @interface Time
 }
 ```
 
-> Note: We'll have to come back and add the `@Decorator` annotation after we've created the factory
+> Note: The order `FIRST` means that this decoration will be called first, before any others that may be present on the action. In this situation, this enables it to time both the action and the decorators.
 
 ### 2. Creating the decorator
 
@@ -238,36 +242,24 @@ public interface TimeDecoratorFactory extends ActionInvokableDecoratorFactory<Ti
 }
 ```
 
-### Finishing touches
+### Usage
 
-We're nearly done setting up the decorator, we just need to go back and add the `@Decorator` annotation we skipped in step 1. With that, the annotation should look like this:
-
-<details>
-<summary>Show Imports</summary>
-<p>
-
+With the decorator now completely set up, it can be used anywhere a built-in decorator can. Just to try it out, let's try invoking the following command:
 ```java
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
+@Time
+@Command(description = "Tests the @Time decorator")
+public String time(int limit) {
+    double sum = 0;
+    // Some expensive action:
+    for (int i = 0; i < limit; i++) {
+        sum += Math.sqrt(i);
+    }
 
-import nz.pumbas.halpbot.decorators.Decorator;
-import nz.pumbas.halpbot.decorators.Order;
-import nz.pumbas.halpbot.utilities.LogLevel;
-```
-
-</p>
-</details>
-
-```java
-@Decorator(value = TimeDecoratorFactory.class, order = Order.FIRST)
-@Target({ElementType.METHOD, ElementType.TYPE})
-@Retention(RetentionPolicy.RUNTIME)
-public @interface Time
-{
-    LogLevel value() default LogLevel.INFO;
+    return "Action complete!";
 }
 ```
+When invoked, we get the following in the console:
+```
+17:35:56.450 [ inWS-ReadThread] @ 4604 -> n.pumbas.halpbot.utilities.LogLevel    INFO  - Invoked [HalpbotCommands#time(int)] in 2992.30ms
+```
 
-> Note: The order `FIRST` means that this decoration will be called first, before any others that may be present on the action. In this situation, this enables it to time both the action and the decorators.
