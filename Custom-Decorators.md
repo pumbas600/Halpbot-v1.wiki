@@ -284,7 +284,7 @@ Strategy     | Description
 `KEEP_PARENT`| Ignores decorators on the action and uses the decorators on the class if present.
 `KEEP_BOTH`  | Uses both the decorators on the class and the action.
 
-You can adjust the merge strategy for your custom decorators in the `@Decorator` annotation. For example, the `PermissionDecorator` employs the `KEEP_BOTH` strategy, allowing you to define a base permission users must-have for commands in a class, while also allowing you to add further permissions for specific actions.
+You can adjust the merge strategy for your custom decorators in the `@Decorator` annotation. For example, the `PermissionDecorator` employs the `KEEP_BOTH` strategy, allowing you to define a base permission users must-have for actions in a class, while also allowing you to add further permissions for specific actions.
 
 <details>
 <summary>Show Imports</summary>
