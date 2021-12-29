@@ -263,3 +263,31 @@ When invoked, we get the following in the console:
 21:19:28.722 [ inWS-ReadThread] @ 16220 -> n.p.h.decorators.time.TimeDecorator    INFO  - Invoked [HalpbotCommands#time(int)] Successfully in 3000.20μs 
 ```
 
+### DecoratorMerge
+
+When the **same** decorators are found on both an action and its class, then a `DecoratorMerge` strategy is employed to determine how they should be handled. By default, this is `KEEP_ACTION` for decorators. The 3 possible strategies are described below:
+
+Strategy     | Description
+-------------|-------------------------------------
+`KEEP_ACTION`| Ignores decorators on the class and uses the decorators on the action if present.
+`KEEP_PARENT`| Ignores decorators on the action and uses the decorators on the class if present.
+`KEEP_BOTH`  | Uses both the decorators on the class and the action.
+
+You can adjust the merge strategy for your custom decorators in the `@Decorator` attribute. For example, the `PermissionDecorator` employs the `KEEP_BOTH` strategy, allowing you to define a base permission users must-have for commands in a class, while also allowing you to add further permissions for specific actions.
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import nz.pumbas.halpbot.decorators.Decorator;
+import nz.pumbas.halpbot.decorators.DecoratorMerge;
+import nz.pumbas.halpbot.decorators.Order;
+```
+
+</p>
+</details>
+
+```java
+@Decorator(value = PermissionDecoratorFactory.class, order = Order.FIRST, merge = DecoratorMerge.KEEP_BOTH)
+```
