@@ -1,6 +1,6 @@
 Decorators allow for you to call another method, before invoking the action using the [decorator pattern](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm). In doing so, you can restrict, or modify how the action is called. It's also possible to add multiple decorators to one action, allowing you to extensively enhance the functionality of an action with very little work.
 
-Annotating the class itself with decorators causes them to be applied to all actions within the class. It's important to note that using the same decorator on an action within the class will not override the decorator on the class, instead, **both** decorators will be applied to the action. **Still W.I.P**
+If you wish to apply a decorator to all actions within a class, you can do this by annotating the class with the decorator. By default, if you also place the same decorator on the action itself, it would be used instead of the one on the class as described by the specific annotations [DecoratorMerge strategy](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#decoratormerge).
 
 Halpbot currently has 3 built-in decorators that can be used on any public method annotated with: `@ButtonAction`, `@Command` or `@CustomParameter`:
 1. [@Cooldown](https://github.com/pumbas600/Halpbot/wiki/Decorators#cooldown)
