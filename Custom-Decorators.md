@@ -63,10 +63,7 @@ import nz.pumbas.halpbot.events.HalpbotEvent;
 @Override
 public <R> Exceptional<R> invoke(C invocationContext) {
     HalpbotEvent halpbotEvent = invocationContext.halpbotEvent();
-
-    // If the invocation context is created internally - Rather than via an event listener,
-    // the halpbot event may be null
-    if (halpbotEvent != null && halpbotEvent.rawEvent() instanceof MessageReceivedEvent messageEvent) {
+    if (halpbotEvent.rawEvent() instanceof MessageReceivedEvent messageEvent) {
         this.logLevel().log(invocationContext.applicationContext(),
                 "[%s] %s".formatted(messageEvent.getClass().getSimpleName(), messageEvent.getMessage().getContentRaw()));
     }
@@ -101,12 +98,26 @@ Sometimes, like in `@Cooldown` and `@Permission`, you don't want to invoke the a
 
 For example, consider this snippet from the `PermissionDecorator`:
 
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import org.dockbox.hartshorn.core.domain.Exceptional;
+
+import nz.pumbas.halpbot.common.ExplainedException;
+import nz.pumbas.halpbot.events.HalpbotEvent;
+```
+
+</p>
+</details>
+
 ```java
 @Override
 public <R> Exceptional<R> invoke(C invocationContext) {
     HalpbotEvent event = invocationContext.halpbotEvent();
 
-    if (event == null || this.permissionService.hasPermissions(event.user().getIdLong(), this.permissions)) {
+    if (this.permissionService.hasPermissions(event.user().getIdLong(), this.permissions)) {
         return super.invoke(invocationContext);
     }
     return Exceptional.of(new ExplainedException("You do not have permission to use this command"));
@@ -182,7 +193,7 @@ import nz.pumbas.halpbot.utilities.LogLevel;
 </details>
 
 ```java
-// Bind the TimeDecorator to this class so that the factory knows to instantiate this
+// Bind the TimeDecorator to this instance so that the factory knows to instantiate this
 @Binds(TimeDecorator.class)
 public class TimeDecorator<C extends InvocationContext> extends ActionInvokableDecorator<C>
 {
@@ -201,10 +212,10 @@ public class TimeDecorator<C extends InvocationContext> extends ActionInvokableD
         OffsetDateTime start = OffsetDateTime.now();
         Exceptional<R> result = super.invoke(invocationContext);
 
-        // Measure the time in micro-seconds between now and before the action was invoked to see how long it took
-        double us = start.until(OffsetDateTime.now(), ChronoUnit.NANOS) / 1000D;
-        this.logLevel.log(invocationContext.applicationContext(), "Invoked [%s] %s in %.2fμs"
-                .formatted(this.executable().qualifiedName(), result.caught() ? "Unsuccessfully" : "Successfully", us));
+        // Measure the time in milliseconds between now and before the action was invoked to see how long it took
+        double ms = start.until(OffsetDateTime.now(), ChronoUnit.NANOS) / 1_000_000D;
+        this.logLevel.log(invocationContext.applicationContext(), "Invoked [%s] %s in %.5fms"
+                .formatted(this.executable().qualifiedName(), result.caught() ? "Unsuccessfully" : "Successfully", ms));
 
         return result;
     }
@@ -259,8 +270,8 @@ public String time(int limit) {
 ```
 When invoked, we get the following in the console:
 ```
-21:17:08.999 [ inWS-ReadThread] @ 16220 -> n.p.h.decorators.time.TimeDecorator    INFO  - Invoked [HalpbotCommands#time(int)] Unsuccessfully in 673.30μs
-21:19:28.722 [ inWS-ReadThread] @ 16220 -> n.p.h.decorators.time.TimeDecorator    INFO  - Invoked [HalpbotCommands#time(int)] Successfully in 3000.20μs 
+12:28:22.777 [ inWS-ReadThread] @ 3176 -> n.p.h.decorators.time.TimeDecorator    INFO  - Invoked [HalpbotCommands#time(int)] Unsuccessfully in 0.99870ms
+12:28:37.477 [ inWS-ReadThread] @ 3176 -> n.p.h.decorators.time.TimeDecorator    INFO  - Invoked [HalpbotCommands#time(int)] Successfully in 4.99450ms 
 ```
 
 ### DecoratorMerge
