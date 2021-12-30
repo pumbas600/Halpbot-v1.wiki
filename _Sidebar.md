@@ -18,7 +18,7 @@
 
 ## Actions
 * [Permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions) - **W.I.P**
-
+* [Buttons](https://github.com/pumbas600/Halpbot/wiki/Buttons)
 
 ## Commands
 
@@ -32,6 +32,5 @@
 
 ## Utilities
 
-* Buttons - **W.I.P.**
 * Pagination - **W.I.P**
 
