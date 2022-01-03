@@ -1,16 +1,11 @@
-This service is currently still WIP
+Halpbot provides support for three different ways of determining if a member has permission to use a command. These three different ways can all be used in conjunction with each other in the `@Permissions` decorator. These are summarised below:
 
-## @Permissions
+1. Using JDA's built-in `Permission` enum to check the member's permissions.
+2. Defining [permission suppliers](https://github.com/pumbas600/Halpbot/wiki/Permissions#permission-suppliers) which verifies if a member has the permission by calling a custom method.
+3. [Binding roles](https://github.com/pumbas600/Halpbot/wiki/Permissions#role-binding) to permissions and checking if the member has the necessary roles.
 
-It is possible to annotate any action with `@Permissions` to restrict who can use the action to those who have the specified permissions. If they don't meet the requirements defined by the permissions, then a `MessageEmbed` will be temporarily displayed to inform you of this.
+For basic usage of the `@Permissions` decorator and some examples, refer to the documentation [here](https://github.com/pumbas600/Halpbot/wiki/Decorators#permissions).
 
+## Permission Suppliers
 
-### Examples
-
-
-
-## Custom Permissions
-
-### Permission Suppliers
-
-### Role Binding
+## Role Binding
