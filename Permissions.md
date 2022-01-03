@@ -128,11 +128,13 @@ public String multipleCustomPermissions() {
 
 ### Binding roles within a guild
 
-The next step is to actually bind the permissions to roles. You can see the current role buildings using the built-in `guildPermissions` command. By default, all the permissions will be `Unbound`:
+The next step is to actually bind the permissions to roles. This can be achieved by using the built-in `guildPermissions` and `bind` permissions. Both of these permissions require the `MANAGE_PERMISSIONS` permission.
+
+The `guildPermissions` command allows you to see the current role buildings for a guild. By default, all the permissions will be `Unbound`:
 
 ![guildPermissions](https://cdn.discordapp.com/attachments/713992076676694060/927495645202370560/unknown.png)
 
-To bind a role, you can use another built-in command, `bind <permission> <role>`:
+`bind <permission> <role>` allows you to bind a permission to a role:
 
 ![roleBinding](https://cdn.discordapp.com/attachments/927496386822414377/927496395848564746/unknown.png)
 
