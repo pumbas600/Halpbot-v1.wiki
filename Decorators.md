@@ -50,6 +50,12 @@ The `@Permissions` decorator allows you to specify which [permissions](https://g
 
 Unlike the other built-in decorators, the `@Permission` decorator employes the [`KEEP_BOTH`](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#decoratormerge) merge strategy. Because of this, if you annotate both an action and the class containing the action with `@Permissions`, both of the permission decorators will be applied to the action. As such, you can define a base permission users must-have for actions in a class while also being able to add additional permissions for specific actions if necessary.
 
+
+The `@Permissions` annotation supports a few different things:
+1. JDA's built-in `Permission` enum.
+2. Custom string-based permissions (Either defined through [permission suppliers](https://github.com/pumbas600/Halpbot/wiki/Permissions#permission-suppliers) or [role binding](https://github.com/pumbas600/Halpbot/wiki/Permissions#role-binding)).
+3. Making the permissions be `OR`'d or `AND`'d together by using a `Merge` strategy.
+
 > For more information on how permissions work, including how to create your own custom permissions, refer to the documentation [here](https://github.com/pumbas600/Halpbot/wiki/Permissions).
 
 **Example usages:**
