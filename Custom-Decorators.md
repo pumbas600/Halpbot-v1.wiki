@@ -94,7 +94,7 @@ this.actionInvokable().invoke(invocationContext);
 
 ## ExplainedException
 
-Sometimes, like in `@Cooldown` and `@Permission`, you don't want to invoke the action at all if certain conditions aren't met. However, you may still want to display a message to the user informing them of the reason why the action wasn't performed. In these situations, you can return an [`Exceptional`](https://github.com/GuusLieben/Hartshorn/wiki/Exceptional) containing an `ExplainedException` with any object and it will be displayed temporarily. 
+Sometimes, like in `@Cooldown` and `@Permissions`, you don't want to invoke the action at all if certain conditions aren't met. However, you may still want to display a message to the user informing them of the reason why the action wasn't performed. In these situations, you can return an [`Exceptional`](https://github.com/GuusLieben/Hartshorn/wiki/Exceptional) containing an `ExplainedException` with any object and it will be displayed temporarily. 
 
 For example, consider this snippet from the `PermissionDecorator`:
 
@@ -103,6 +103,9 @@ For example, consider this snippet from the `PermissionDecorator`:
 <p>
 
 ```java
+import net.dv8tion.jda.api.entities.Guild;
+import net.dv8tion.jda.api.entities.Member;
+
 import org.dockbox.hartshorn.core.domain.Exceptional;
 
 import nz.pumbas.halpbot.common.ExplainedException;
@@ -116,8 +119,10 @@ import nz.pumbas.halpbot.events.HalpbotEvent;
 @Override
 public <R> Exceptional<R> invoke(C invocationContext) {
     HalpbotEvent event = invocationContext.halpbotEvent();
+    Guild guild = event.guild();
+    Member member = event.member();
 
-    if (this.permissionService.hasPermissions(event.user().getIdLong(), this.permissions)) {
+    if (guild == null || member == null || this.hasPermission(guild, member)) {
         return super.invoke(invocationContext);
     }
     return Exceptional.of(new ExplainedException("You do not have permission to use this command"));
