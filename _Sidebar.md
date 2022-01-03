@@ -15,11 +15,11 @@
 * [Custom Decorators](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators)
   - [Overriding Decorators](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#overriding-decorators)
   - [Creating Decorators](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#creating-decorators)
-
-## Actions
-* [Permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions)
+* [Custom Permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions)
   - [Permission Suppliers](https://github.com/pumbas600/Halpbot/wiki/Permissions#permission-suppliers)
   - [Role Binding](https://github.com/pumbas600/Halpbot/wiki/Permissions#role-binding)
+
+## Actions
 * [Buttons](https://github.com/pumbas600/Halpbot/wiki/Buttons)
 
 ## Commands
