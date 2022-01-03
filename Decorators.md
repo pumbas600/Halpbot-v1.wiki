@@ -79,6 +79,7 @@ import nz.pumbas.halpbot.permissions.Permissions;
 </details>
 
 ```java
+// HalpbotPermissions.GUILD_OWNER is a built-in permission supplier
 @Permissions(permissions = HalpbotPermissions.GUILD_OWNER)
 @Command(description = "Tests the @Permissions decorator")
 public String permission() {
