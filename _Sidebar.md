@@ -17,7 +17,9 @@
   - [Creating Decorators](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#creating-decorators)
 
 ## Actions
-* [Permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions) - **W.I.P**
+* [Permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions)
+  - [Permission Suppliers](https://github.com/pumbas600/Halpbot/wiki/Permissions#permission-suppliers)
+  - [Role Binding](https://github.com/pumbas600/Halpbot/wiki/Permissions#role-binding)
 * [Buttons](https://github.com/pumbas600/Halpbot/wiki/Buttons)
 
 ## Commands
