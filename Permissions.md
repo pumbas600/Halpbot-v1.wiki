@@ -85,12 +85,15 @@ public String permission() {
 
 ## Role Binding
 
-Role binding allows you to create custom string-based permissions that must be bound to a discord role. This allows great customisability of permissions.
-By default, this is disabled as it requires creating an embedded Derby database to keep track of the role bindings in each guild. To enable it, add the following to your `bot-config.properties` file. This will automatically generate the database and handle all the role binding without you needing to install any additional software.  
+Role binding allows you to create custom string-based permissions that must be bound to a discord role. When checking if someone has a bound permission, it then just needs to check if they have the appropriate role. This means you can easily assign permissions to groups of individuals within a discord without having to manually assign the permission to each person, or store the individual users with the permission. By default, role binding is disabled as it requires creating an embedded Derby database to keep track of the role bindings for each guild. To enable it, add the following to your `bot-config.properties` file:
 
 ```properties
 useRoleBinding=true
 ```
+
+This will automatically generate the database and handle all the role binding without you needing to install any additional software.  
+
+> **NOTE:** If you have role binding disabled in your bot-config but have custom permissions specified in your `@Permissions` decorators an error will be raised during startup.
 
 ### Defining custom permissions
 
@@ -110,15 +113,29 @@ import nz.pumbas.halpbot.permissions.Permissions;
 
 ```java
 @Permissions(permissions = "halpbot.example.testA")
-@Command(description = "Tests role bindings")
-public String roleBindings() {
+@Command(description = "Tests custom permissions")
+public String customPermissions() {
     return "This command is restricted to people with the *halpbot.example.testA* permission";
 }
 
 // Note: This combination of permissions doesn't really make sense and is only for demonstration purposes.
 @Permissions(permissions = {"halpbot.example.testB", HalpbotPermissions.GUILD_OWNER})
-@Command(description = "Tests multiple role bindings")
-public String multipleRoleBindings() {
+@Command(description = "Tests multiple custom permissions")
+public String multipleCustomPermissions() {
     return "This command is restricted to people with the *halpbot.example.testB* permission and are the guild owner";
 }
 ```
+
+### Binding roles within a guild
+
+The next step is to actually bind the permissions to roles. You can see the current role buildings using the built-in `guildPermissions` command. By default, all the permissions will be `Unbound`:
+
+![guildPermissions](https://cdn.discordapp.com/attachments/713992076676694060/927495645202370560/unknown.png)
+
+To bind a role, you can use another built-in command, `bind <permission> <role>`:
+
+![roleBinding](https://cdn.discordapp.com/attachments/927496386822414377/927496395848564746/unknown.png)
+
+Now when you check the `guildPermissions` again, you'll see the permissions have been successfully bound:
+
+![guildPermissions](https://cdn.discordapp.com/attachments/927496386822414377/927496738019876915/unknown.png)
