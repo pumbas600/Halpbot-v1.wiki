@@ -60,4 +60,65 @@ public class HalpbotPermissions
 }
 ```
 
+They can then be used in the `permissions` field of the annotation like so:
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import nz.pumbas.halpbot.commands.annotations.Command;
+import nz.pumbas.halpbot.permissions.HalpbotPermissions;
+import nz.pumbas.halpbot.permissions.Permissions;
+```
+
+</p>
+</details>
+
+```java
+@Permissions(permissions = HalpbotPermissions.GUILD_OWNER)
+@Command(description = "Tests the @Permissions decorator")
+public String permission() {
+    return "This command is restricted to people who own the guild this command was invoked in";
+}
+```
+
 ## Role Binding
+
+Role binding allows you to create custom string-based permissions that must be bound to a discord role. This allows great customisability of permissions.
+By default, this is disabled as it requires creating an embedded Derby database to keep track of the role bindings in each guild. To enable it, add the following to your `bot-config.properties` file. This will automatically generate the database and handle all the role binding without you needing to install any additional software.  
+
+```properties
+useRoleBinding=true
+```
+
+### Defining custom permissions
+
+Any permissions that you specify in `@Permissions#permissions` which aren't permission suppliers are automatically treated as bindable roles, for example, in the following commands, the bindable permissions are `halpbot.example.testA` and `halpbot.example.testB`.
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import nz.pumbas.halpbot.commands.annotations.Command;
+import nz.pumbas.halpbot.permissions.Permissions;
+```
+
+</p>
+</details>
+
+```java
+@Permissions(permissions = "halpbot.example.testA")
+@Command(description = "Tests role bindings")
+public String roleBindings() {
+    return "This command is restricted to people with the *halpbot.example.testA* permission";
+}
+
+// Note: This combination of permissions doesn't really make sense and is only for demonstration purposes.
+@Permissions(permissions = {"halpbot.example.testB", HalpbotPermissions.GUILD_OWNER})
+@Command(description = "Tests multiple role bindings")
+public String multipleRoleBindings() {
+    return "This command is restricted to people with the *halpbot.example.testB* permission and are the guild owner";
+}
+```
