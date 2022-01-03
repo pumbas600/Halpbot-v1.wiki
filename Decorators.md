@@ -71,6 +71,7 @@ import org.dockbox.hartshorn.core.annotations.stereotype.Service;
 
 import nz.pumbas.halpbot.commands.annotations.Command;
 import nz.pumbas.halpbot.permissions.HalpbotPermissions;
+import nz.pumbas.halpbot.permissions.Merger;
 import nz.pumbas.halpbot.permissions.Permissions;
 ```
 
@@ -86,10 +87,10 @@ public String permission() {
 ```
 
 ```java
-@Permissions({Permission.ADMINISTRATOR, Permission.MANAGE_SERVER})
-@Command(description = "Tests the @Permission decorator")
-public String permission() {
-    return "This command is restricted to people with the *ADMINISTRATOR* and *MANAGE_SERVER* permissions";
+@Permissions(value = {Permission.MANAGE_PERMISSIONS, Permission.MANAGE_ROLES}, merger = Merger.OR)
+@Command(description = "Tests the OR merger in the @Permission decorator")
+public String orPermissions() {
+    return "This command is restricted to people with the *MANAGE_PERMISSIONS* or *MANAGE_ROLES* permissions";
 }
 ```
 
