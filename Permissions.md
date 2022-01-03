@@ -141,3 +141,11 @@ The `guildPermissions` command allows you to see the current role buildings for 
 Now when you check the `guildPermissions` again, you'll see the permissions have been successfully bound:
 
 ![guildPermissions](https://cdn.discordapp.com/attachments/927496386822414377/927496738019876915/unknown.png)
+
+### Deleting old permissions
+
+If you remove a custom permission from the permissions field of `@Permissions`, then it will **automatically** be deleted from the database during the next startup to prevent unnecessary storage of deprecated permissions. The deleted permissions will be logged to the console for your information:
+
+```
+23:41:09.558 [ main           ] @ 19848 -> n.p.h.p.HalpbotPermissionService       INFO  - Deleting the following deprecated permissions from the database: halpbot.example.testA 
+```
