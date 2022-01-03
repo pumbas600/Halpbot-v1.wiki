@@ -6,7 +6,7 @@ It is possible to annotate any action with `@Permissions` to restrict who can us
 
 The `@Permissions` annotation supports a few different things:
 1. JDA's built-in `Permission` enum.
-2. Custom, user-defined permissions (Either through [permission suppliers]() or [role binding]())
+2. Custom, user-defined permissions (Either through [permission suppliers](https://github.com/pumbas600/Halpbot/wiki/Permissions#permission-suppliers) or [role binding](https://github.com/pumbas600/Halpbot/wiki/Permissions#role-binding))
 3. Making the permissions be `OR`'d or `AND`'d together.
 
 ## Custom Permissions
