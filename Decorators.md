@@ -4,7 +4,7 @@ If you wish to apply a decorator to all actions within a class, you can do this 
 
 Halpbot currently has 3 built-in decorators that can be used on any public method annotated with: `@ButtonAction`, `@Command` or `@CustomParameter`:
 1. [@Cooldown](https://github.com/pumbas600/Halpbot/wiki/Decorators#cooldown)
-2. [@Permission](https://github.com/pumbas600/Halpbot/wiki/Decorators#permission)
+2. [@Permissions](https://github.com/pumbas600/Halpbot/wiki/Decorators#permissions)
 3. [@Log](https://github.com/pumbas600/Halpbot/wiki/Decorators#log)
 
 ## @Cooldown
@@ -44,13 +44,13 @@ public String cooldown() {
 }
 ```
 
-## @Permission
+## @Permissions
 
-The `@Permission` decorator allows you to specify which [permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions) a user must have if they want to invoke an action. If the user does not have **all** the specified permissions, then the action won't be invoked and a `MessageEmbed` will be temporarily displayed informing you that you lack the permissions to use the action.
+The `@Permissions` decorator allows you to specify which [permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions) a user must have if they want to invoke an action. If the user does not have **all** the specified permissions, then the action won't be invoked and a `MessageEmbed` will be temporarily displayed informing you that you lack the permissions to use the action.
 
-Unlike the other built-in decorators, the `@Permission` decorator employes the [`KEEP_BOTH`](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#decoratormerge) merge strategy. Because of this, if you annotate both an action and the class containing the action with `@Permission`, both of the permission decorators will be applied to the action. As such, you can define a base permission users must-have for actions in a class while also being able to add additional permissions for specific actions if necessary.
+Unlike the other built-in decorators, the `@Permission` decorator employes the [`KEEP_BOTH`](https://github.com/pumbas600/Halpbot/wiki/Custom-Decorators#decoratormerge) merge strategy. Because of this, if you annotate both an action and the class containing the action with `@Permissions`, both of the permission decorators will be applied to the action. As such, you can define a base permission users must-have for actions in a class while also being able to add additional permissions for specific actions if necessary.
 
-> Permissions allow for role-based restrictions on who can invoke actions. For more information on how they work, including how to create your own permissions refer to the documentation [here](https://github.com/pumbas600/Halpbot/wiki/Permissions).
+> For more information on how permissions work, including how to create your own custom permissions, refer to the documentation [here](https://github.com/pumbas600/Halpbot/wiki/Permissions).
 
 **Example usages:**
 
@@ -59,46 +59,48 @@ Unlike the other built-in decorators, the `@Permission` decorator employes the [
 <p>
 
 ```java
+import net.dv8tion.jda.api.Permission;
+
 import org.dockbox.hartshorn.core.annotations.stereotype.Service;
 
 import nz.pumbas.halpbot.commands.annotations.Command;
 import nz.pumbas.halpbot.permissions.HalpbotPermissions;
-import nz.pumbas.halpbot.permissions.Permission;
+import nz.pumbas.halpbot.permissions.Permissions;
 ```
 
 </p>
 </details>
 
 ```java
-@Permission(HalpbotPermissions.GUILD_OWNER)
-@Command(description = "Tests the @Permission decorator")
+@Permissions(permissions = HalpbotPermissions.GUILD_OWNER)
+@Command(description = "Tests the @Permissions decorator")
 public String permission() {
-    return "This command is restricted to people with the *halpbot.owner.guild* permission";
+    return "This command is restricted to people who own the guild this command was invoked in";
 }
 ```
 
 ```java
-@Permission({"halpbot.example.a", "halpbot.example.b"})
+@Permissions({Permission.ADMINISTRATOR, Permission.MANAGE_SERVER})
 @Command(description = "Tests the @Permission decorator")
 public String permission() {
-    return "This command is restricted to people with the *halpbot.example.a* and *halpbot.example.b* permissions";
+    return "This command is restricted to people with the *ADMINISTRATOR* and *MANAGE_SERVER* permissions";
 }
 ```
 
 ```java
 @Service
-@Permission("halpbot.example.class")
+@Permissions(Permission.MANAGE_PERMISSIONS)
 public class ExamplePermissionCommands
 {
     @Command(description = "Testing class level permissions")
     public String classPermission() {
-        return "You need the *halpbot.example.class* permission to use this command";
+        return "You need the *MANAGE_PERMISSIONS* permission to use this command";
     }
 
-    @Permission("halpbot.example.action")
+    @Permissions(Permission.BAN_MEMBERS)
     @Command(description = "Testing class level permissions")
     public String actionPermission() {
-        return "You need the *halpbot.example.user* AND *halpbot.example.action* permissions to use this command";
+        return "You need the *MANAGE_PERMISSIONS* and *BAN_MEMBERS* permissions to use this command";
     }
 }
 ```
