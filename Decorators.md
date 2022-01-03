@@ -20,7 +20,7 @@ This decorator allows you to specify a period of time that a user must wait befo
 ```java
 import java.time.temporal.ChronoUnit;
 
-import nz.pumbas.halpbot.actions.annotations.Cooldown;
+import nz.pumbas.halpbot.actions.cooldowns.Cooldown;
 import nz.pumbas.halpbot.commands.annotations.Command;
 import nz.pumbas.halpbot.utilities.Duration;
 ```
