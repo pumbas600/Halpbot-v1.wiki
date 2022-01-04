@@ -91,7 +91,7 @@ Role binding allows you to create custom string-based permissions that must be b
 useRoleBinding=true
 ```
 
-This will automatically generate the database and handle all the role binding without you needing to install any additional software.  
+This will automatically generate the database and handle all the role binding without you needing to install any additional software. If you want to use a different database (Or other persistent solution) you can override the `PermissionService` with a custom implementation. You can read more about creating custom implementations [here](https://github.com/pumbas600/Halpbot/wiki/Custom-Implementations).
 
 > **NOTE:** If you have role binding disabled in your bot-config but have custom permissions specified in your `@Permissions` decorators an error will be raised during startup.
 
@@ -149,3 +149,7 @@ If you remove a custom permission from the permissions field of `@Permissions`, 
 ```
 23:41:09.558 [ main           ] @ 19848 -> n.p.h.p.HalpbotPermissionService       INFO  - Deleting the following deprecated permissions from the database: halpbot.example.testA 
 ```
+
+## Permission Service
+
+The `PermissionService` is an interface that abstracts away the specific implementations of the interface.
