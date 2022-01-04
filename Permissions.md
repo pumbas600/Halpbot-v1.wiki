@@ -8,7 +8,7 @@ For basic usage of the `@Permissions` decorator and some examples, refer to the 
 
 ## Permission Suppliers
 
-Permission suppliers are methods annotated with `@PermissionSupplier` that only take in a `Guild` and `Member` respectively and return a `boolean`, defining if the member has the specified permission within that guild. The class these methods are defined in must be annotated with `@Service`. Halpbot comes with two permission suppliers built in:
+Permission suppliers are methods annotated with `@PermissionSupplier` that only take in a `Guild` and `Member` (In that order) and return a `boolean`, defining if the member has the specified permission within that guild. The class these methods are defined in must be annotated with `@Service` for them to be automatically registered. Halpbot comes with two permission suppliers built-in:
 
 Permission                        | Description
 ----------------------------------|----------------------------
