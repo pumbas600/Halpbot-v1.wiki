@@ -152,7 +152,7 @@ If you remove a custom permission from the permissions field of `@Permissions`, 
 
 ## Permission Service
 
-The `PermissionService` is an interface that abstracts away the specific implementation and can be safely injected as a dependency where necessary. The service is responsible for managing/storing the permissions suppliers and bindable permissions previously mentioned. The permission service is not responsible for locating the permission suppliers as this is automatically done by the `PermissionServicePreProcessor`. If you wish to tell if a member has one of JDA's built-in `Permission`s then you should use the appropriate `Member#hasPermission` method.
+The `PermissionService` is an interface that abstracts away the specific implementation and can be safely injected as a dependency where necessary. The service is responsible for managing/storing the permissions suppliers and bindable permissions previously mentioned. The permission service is not responsible for locating the permission suppliers as this is automatically done by the `PermissionSupplierServicePreProcessor`. If you wish to tell if a member has one of JDA's built-in `Permission`s then you should use the appropriate `Member#hasPermission` method.
 
 The `PermissionService` also allows you to check if a string is a permission, whether a `User` or `Member` has that permission(s) along with the methods to save, update or delete `GuildPermissions` (The entity containing a bound permission for a guild).
 
