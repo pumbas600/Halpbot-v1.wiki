@@ -18,6 +18,7 @@
 * [Custom Permissions](https://github.com/pumbas600/Halpbot/wiki/Permissions)
   - [Permission Suppliers](https://github.com/pumbas600/Halpbot/wiki/Permissions#permission-suppliers)
   - [Role Binding](https://github.com/pumbas600/Halpbot/wiki/Permissions#role-binding)
+  - [Permission Service](https://github.com/pumbas600/Halpbot/wiki/Permissions#permission-service)
 
 ## Actions
 * [Buttons](https://github.com/pumbas600/Halpbot/wiki/Buttons)
