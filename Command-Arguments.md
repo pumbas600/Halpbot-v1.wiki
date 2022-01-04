@@ -7,6 +7,8 @@ In HalpBot, method parameters are automatically assumed to be command arguments 
 
 3. The parameter is annotated with `@Source`. This tells HalpBot that the parameter is meant to be extracted from the `MessageReceivedEvent` (Just so that you don't have to).
 
+## Source Converters
+
 ## Supported Types
 
 HalpBot comes with built-in parsers that handle the most commonly used types.
