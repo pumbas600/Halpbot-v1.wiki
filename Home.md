@@ -1,4 +1,4 @@
-**NOTE:** A lot of the WIKI is currently outdated and is still in the process of being rewritten / expanded
+**NOTE:** A lot of the wiki is currently outdated and is still in the process of being rewritten / expanded
 
 ## About
 
