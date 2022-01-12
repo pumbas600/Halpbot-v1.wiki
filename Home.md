@@ -9,7 +9,7 @@ HalpBot is a robust command framework for JDA that has been designed to reduce b
 When starting out with JDA, a few things quickly became apparent to me:
 1. Just using JDA, if I wanted to determine which command was being called, I would need to chain if-else statements which would quickly become unmanageable if the bot was to scale.
 
-2. There are a number of command frameworks out there, however, all of them utilise a `Command` class which you extend to create a command. This, however, means that you're to one command per class, which becomes very bulky as your bot grows (Especially if the command doesn't need an entire class for itself!)
+2. There are a number of command frameworks out there, however, all of them utilise a `Command` class which you extend to create a command. This, however, means that you're limited to one command per class, which becomes very bulky as your bot grows (Especially if the command doesn't need an entire class for itself!)
 
 3. None of the command frameworks provided much support for parameter parsing. This means that even using an existing command framework, it was still your responsibility to manually parse and validate all the parameters for your command.
 
