@@ -1,8 +1,6 @@
-_Written for HalpBot-Core-1.0.1_
-
 ## Setting up the HalpBot Command Adapter
 
-Before you can create your first command, you need to create a `CommandAdapter`. The command adapter is responsible for managing all your commands and intercepting messages to check if they're calling one of your registered commands. When someone invokes your command, it will automatically parse the arguments and call the commands respective method. 
+Before you can create your first command, you need to create a `CommandAdapter`. The command adapter is responsible for managing all your commands and intercepting messages to check if they're calling one of your registered commands. When someone invokes your command, it will automatically parse the arguments and call the commands respective method.
 
 As HalpBot has been built on top of the JDA framework, it's very simple to integrate the `CommandAdapter` into your bot.
 
@@ -15,10 +13,10 @@ public class Bot
 
         // Create a command adapter for the JDABuilder with the specified prefix.
         AbstractCommandAdapter commandAdapter = new TokenCommandAdapter(jdaBuilder, commandPrefix);
-            
-        // Pass an instance of the class with your commands in them to here.    
+
+        // Pass an instance of the class with your commands in them to here.
         commandAdapter.registerCommands(new BotCommands());
-        
+
         jdaBuilder.build();
     }
 }
@@ -42,7 +40,7 @@ public class BotCommands
 }
 ```
 
-There are quite a few things going on here, so we'll cover each thing step by step. Inside the `BotCommands` class, we've created a method called ping with the `@Command` annotation. This tells us that this method is to be used as a command. Inside the `@Command` annotation, the parameter _alias_ specifies what should be used to call this command. 
+There are quite a few things going on here, so we'll cover each thing step by step. Inside the `BotCommands` class, we've created a method called ping with the `@Command` annotation. This tells us that this method is to be used as a command. Inside the `@Command` annotation, the parameter _alias_ specifies what should be used to call this command.
 
 > **NOTE**: Command aliases are **NOT** case sensitive. Therefore this command could be called by any of the following: $ping, $Ping, $PiNg.
 
@@ -59,7 +57,8 @@ You can also return `MessageEmbed`s and they will also be automatically sent as 
 
 Okay, but what if you wanted to pass in some parameters to your command? Fortunately, HalpBot makes this extremely easy to do. Parameters in your method are automatically interpreted as parameters and parsed to the correct type. Now there are a few things to note: This doesn't apply to anything that extends `GenericEvent` (Like the `MessageReceivedEvent` from before). A more in-depth guide of command arguments can be found [here](https://github.com/pumbas600/HalpBot/wiki/Command-Arguments).
 
-For now, lets consider: 
+For now, lets consider:
+
 ```java
 @Command(alias = "Add", description = "Adds the two specified numbers")
 public double add(double num1, double num2) {

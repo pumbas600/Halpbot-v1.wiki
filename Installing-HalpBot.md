@@ -22,7 +22,7 @@ When your press `Finish`, IntelliJ will then automatically create our project wi
 
 ## Adding HalpBot to Your Project
 
-Currently Halpbot is not available on Maven, however, there is a built version you can download from [here]. To add this `.jar` file as a dependency within your project, you'll want to create a new folder called `libs` and place the downloaded `.jar` file inside like so:
+Currently Halpbot is not available on Maven, however, there is a built version you can download from [here](https://github.com/pumbas600/Halpbot/releases/tag/v2.0.5). To add this `.jar` file as a dependency within your project, you'll want to create a new folder called `libs` and place the downloaded `.jar` file inside like so:
 
 ![Halpbot Core Placement](https://cdn.discordapp.com/attachments/819873387928223744/934634214131892264/HalpbotCoreJarPlacement.png)
 
@@ -263,8 +263,10 @@ String token = args[0];
 
 This is because we haven't actually specified any arguments to be passed when running our bot, so the length of the args array is 0 (As so there is no first element to access). We can specify the discord bot token by clicking the green arrow > `Modify Run Configuration...` and then specifing your discord token. Make sure to save your changes by selecting `Apply` or `OK`:
 
-![Specifying Discord Token](https://cdn.discordapp.com/attachments/819873387928223744/934635277887094804/Token.png)
+![Specifying Discord Token](https://cdn.discordapp.com/attachments/819873387928223744/934682561165279292/Token.png)
 
 > **NOTE:** Other arguments can be specified by separating them by spaces.
 
-Now if we run the bot, itt should start up successfull!
+Now if we run the bot, itt should start up successfully!
+
+> [Continue to: Creating Your First Actions]()
