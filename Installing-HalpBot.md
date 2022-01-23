@@ -257,4 +257,16 @@ public class ExampleBot implements Bot
 
 ## Running Your Bot
 
-To the left of your `main` method, you'll notice a small green arrow in the gutter. This will run your bot, however, we still need to specify the token
+To the left of your `main` method, you'll notice a small green arrow in the gutter which can be used to run your bot. If we try and run it currently, you'll get an index out of bounds error because of this line in the `initialise` method:
+
+```java
+String token = args[0];
+```
+
+This is because we haven't actually specified any arguments to be passed when running our bot, so the length of the args array is 0 (As so there is no first element to access). We can specify the discord bot token by clicking the green arrow > `Modify Run Configuration...` and then specifing your discord token. Make sure to save your changes by selecting `Apply`:
+
+[Insert image here]
+
+> **NOTE:** Other arguments can be specified by separating them by spaces.
+
+Now if we run the bot, itt should start up successfull!
