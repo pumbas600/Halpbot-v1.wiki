@@ -1,6 +1,7 @@
-Bots created using Halpbot-Core require 2 things:
-1. A `bot-config.properties` file in your `resources` folder, which allows you to easily configure your bot
-2. A class extending the `Bot` interface, which is used to bootstrap your bot
+Bots created using Halpbot require 2 things:
+
+1. A `bot-config.properties` file in your `resources` folder, which allows you to configure different aspects of your bot
+2. A class extending the `Bot` interface, which is used to initialise your bot
 
 ## bot-config.properties
 
@@ -50,11 +51,11 @@ public class DemoBot implements Bot
     public static void main(String[] args) throws ApplicationException {
         /*
          * This starts up Hartshorn and automatically creates an instance of this class.
-         * 
-         * It then calls initialise() so that you can configure the JDABuilder. Internally it uses this to add 
+         *
+         * It then calls initialise() so that you can configure the JDABuilder. Internally it uses this to add
          * the HalpbotAdapters as event listeners before building the JDA instance.
-         * 
-         * Finally, onCreation(ApplicationContext, HalpbotCore) is called, which can be optionally implemented if 
+         *
+         * Finally, onCreation(ApplicationContext, HalpbotCore) is called, which can be optionally implemented if
          * post-initialisation is required.
          */
         HalpbotBuilder.build(DemoBot.class, args);
@@ -71,4 +72,5 @@ public class DemoBot implements Bot
     }
 }
 ```
+
 > **Note:** Annotations, like `@UseCommands` are used to activate the different [Halpbot adapter's](https://github.com/pumbas600/Halpbot/wiki/Halpbot-Adapters) `ServicePreProcessor`s as they scan the entire classpath during startup, which can add unnecessary overhead if not required.

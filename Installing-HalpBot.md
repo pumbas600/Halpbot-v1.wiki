@@ -1,8 +1,3 @@
-## Prerequisites
-
--   Java 16+
--   JDA version 4.3.0_285+
-
 This beginners guide is created using IntelliJ. You can download the community version for free from [here](https://www.jetbrains.com/idea/download/?fromIDE=#section=windows). If you're a student, you can get the ultimate version for free through an [educational license](https://www.jetbrains.com/community/education/#students).
 
 ## Creating a Project in IntelliJ
@@ -53,4 +48,213 @@ You'll then need to reload Gradle to automatically apply these changes. This can
 
 And just like that, you've added Halpbot to your project. Now you need to set it up so that you can begin creating actions!
 
-> [Continue to: Setting up Halpbot](https://github.com/pumbas600/HalpBot/wiki/Creating-Your-First-Command)
+## Setting up Your Bot
+
+To finish setting up your bot, we're going to need to things:
+
+1. A `bot-config.properties` file which must be located within the `resources` folder.
+2. A class that implementations the `Bot` interface which is used to initialise your bot.
+
+## Creating the bot-config.properties File
+
+There are several different properties that can be set in this file as described [here](), however, for the purpose of this tutorial, we'll be using the default values and only setting the 2 required properties, `ownerId` and `defaultPrefix`. First though, we need to create our file by right clicking the `resources` folder (`src/main/resources`) > `New` > `File` and then creating `bot-config.properties`.
+
+> **NOTE:** The filename **is** case sensitive, so make sure the file is exactly `bot-config.properties`.
+
+Within that folder, you'll then want to add the following properties and set the owner id to your discord id and the default command prefix to whatever you desire.
+
+```properties
+ownerId=260930648330469387
+defaultPrefix=$
+```
+
+> **TIP:** Not sure how to find your discord id? Refer to the tutorial [here](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-).
+
+This should look like:
+
+[Insert image here]
+
+## Creating the Bot Class
+
+We now need to create our actual java bot class. In the `src/main/java` folder, you'll want to create your package by right clicking the `java` file and selecting `New` > `Package` and naming it what you specified the base package to be back when you created your project.
+
+[Insert image here]
+
+Within this newly created package, we can then create our bot class by right clicking the package we just created and then selecting `New` > `Java Class`. You can name this class whatever you want, but make sure that you've selected a class. Your file structure should now look like:
+
+[Insert image here]
+
+You'll then want to make your bot implement the `Bot` interface like below:
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import nz.pumbas.halpbot.common.Bot;
+```
+
+</p>
+</details>
+
+```java
+public class ExampleBot implements Bot
+{
+
+}
+```
+
+This should cause your class to become underlined in red and if you hover over it, it'll ask you to implement the methods that the `Bot` interface requires. You can do this by selecting `Implement methods` > `OK`. By default, when you select implement methods, it will select all the required methods, which in this case is just `initialise`. Your bot class will now look like this:
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import net.dv8tion.jda.api.JDABuilder;
+
+import org.dockbox.hartshorn.core.exceptions.ApplicationException;
+
+import nz.pumbas.halpbot.common.Bot;
+```
+
+</p>
+</details>
+
+```java
+public class ExampleBot implements Bot
+{
+    @Override
+    public JDABuilder initialise(String[] args) throws ApplicationException {
+        return null;
+    }
+}
+```
+
+This initialise method is where we'll setup our bot and specify our token. This can be done like so:
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import net.dv8tion.jda.api.JDABuilder;
+import net.dv8tion.jda.api.entities.Activity;
+
+import org.dockbox.hartshorn.core.exceptions.ApplicationException;
+```
+
+</p>
+</details>
+
+```java
+@Override
+public JDABuilder initialise(String[] args) throws ApplicationException {
+    // We'll specify the first argument as our token when running the bot
+    String token = args[0];
+
+    return JDABuilder.createDefault(token)
+            // Set our activity as 'Listening to how cool Halpbot is!'
+            .setActivity(Activity.listening("how cool Halpbot is!"));
+}
+```
+
+We'll also need a `main` method. This is where our bot is actually run from. Within it we'll call `HalpbotBuilder.build` with the class our bot is in and the args. This automatically registers any commands you might have (We'll get to that soon!) and then calls the `initialise` method.
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import org.dockbox.hartshorn.core.exceptions.ApplicationException;
+
+import nz.pumbas.halpbot.HalpbotBuilder;
+```
+
+</p>
+</details>
+
+```java
+public static void main(String[] args) throws ApplicationException {
+    HalpbotBuilder.build(ExampleBot.class, args);
+}
+```
+
+Finally, we'll need to annotate our class with several things to enable the various features Halpbot has to offer. You'll always need to annotate your bot with `@Activator` and `@Service`, howevever, depending on the actions you want to use, you'll also need to enable them. For this example, we'll be enabling commands and triggers using `@UseCommands` and `@UseTriggers`:
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import org.dockbox.hartshorn.core.annotations.activate.Activator;
+import org.dockbox.hartshorn.core.annotations.stereotype.Service;
+
+import nz.pumbas.halpbot.commands.annotations.UseCommands;
+import nz.pumbas.halpbot.common.Bot;
+import nz.pumbas.halpbot.triggers.UseTriggers;
+```
+
+</p>
+</details>
+
+```java
+@Service
+@Activator
+@UseCommands
+@UseTriggers
+public class ExampleBot implements Bot
+{
+    //... The rest of your bot
+}
+```
+
+Your completed Bot class should look like:
+
+<details>
+<summary>Show Imports</summary>
+<p>
+
+```java
+import net.dv8tion.jda.api.JDABuilder;
+import net.dv8tion.jda.api.entities.Activity;
+
+import org.dockbox.hartshorn.core.annotations.activate.Activator;
+import org.dockbox.hartshorn.core.annotations.stereotype.Service;
+import org.dockbox.hartshorn.core.exceptions.ApplicationException;
+
+import nz.pumbas.halpbot.HalpbotBuilder;
+import nz.pumbas.halpbot.commands.annotations.UseCommands;
+import nz.pumbas.halpbot.common.Bot;
+import nz.pumbas.halpbot.triggers.UseTriggers;
+```
+
+</p>
+</details>
+
+```java
+@Service
+@Activator
+@UseCommands
+@UseTriggers
+public class ExampleBot implements Bot
+{
+    public static void main(String[] args) throws ApplicationException {
+        HalpbotBuilder.build(ExampleBot.class, args);
+    }
+
+    @Override
+    public JDABuilder initialise(String[] args) throws ApplicationException {
+        // We'll specify the first argument as our token when running the bot
+        String token = args[0];
+
+        return JDABuilder.createDefault(token)
+                // Set our activity as 'Listening to how cool Halpbot is!'
+                .setActivity(Activity.listening("how cool Halpbot is!"));
+    }
+}
+```
+
+## Running Your Bot
+
+To the left of your `main` method, you'll notice a small green arrow in the gutter. This will run your bot, however, we still need to specify the token
