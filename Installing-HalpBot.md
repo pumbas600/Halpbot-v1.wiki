@@ -21,44 +21,36 @@ After selecting `Next`, we then need to name our project and set the group id fo
 
 [Insert image here]
 
-When your press `Finish`, IntelliJ will then automatically create our project with a few files. The important one for us is `build.gradle`. This is where we will be adding our dependencies so that we can use Halpbot.
+When your press `Finish`, IntelliJ will then automatically create our project with the basic filestructure needed. This may take a few minutes as if it has to download Gradle. Your project should look like this:
 
-In that file, there's a few thing's we'll want to add
+[Insert image here]
 
 ## Adding HalpBot to Your Project
 
-You can add HalpBot to your project by downloading **HalpBot-Core-1.0.1.jar** from here: https://github.com/pumbas600/HalpBot/releases/tag/1.0.1
+Currently Halpbot is not available on Maven, however, there is a built version you can download from [here]. To add this `.jar` file as a dependency within your project, you'll want to create a new folder called `libs` and place the downloaded `.jar` file inside like so:
 
-In your project create a new folder called _libs_ and place the downloaded _.jar_ inside. Your project should look something like this:
+[Insert image here]
 
-![HalpBotJarFile](https://i.imgur.com/xCjspdB.png)
-
-In your _build.gradle_ file, you'll then need to add the following:
+To actually be able to use Halpbot though, you'll need to include this `.jar` file within your `build.gradle` file. This can be down by adding the following lines of code within the `dependencies { ... }` section of the file.
 
 ```gradle
-repositories {
-    mavenCentral()
-
-    // Import the JDA Library
-    maven {
-        name 'm2-dv8tion'
-        url 'https://m2.dv8tion.net/releases'
-    }
-}
-
 dependencies {
     // Load all .jar files from /libs
     implementation fileTree(dir: 'libs', include: '*.jar')
-    // Load the JDA Library
-    implementation 'net.dv8tion:JDA:4.3.0_285'
-}
 
-// This is used by the built in 'Halp' command to generate command usages.
-tasks.withType(JavaCompile) {
-    options.compilerArgs << '-parameters'
+    // We're using logback to nicely log information to the console
+    implementation 'ch.qos.logback:logback-classic:1.2.10'
+
+    //... There should automatically be some junit test implementations too
 }
 ```
 
-And just like that, you're all set to start using HalpBot.
+> **NOTE:** Halpbot is a [JDA](https://github.com/DV8FromTheWorld/JDA) framework, however, you don't need to add this dependency yourself as it's built into Halpbot. Halpbot uses version `4.3.0_333` of JDA.
 
-[Continue to: Creating Your First Command](https://github.com/pumbas600/HalpBot/wiki/Creating-Your-First-Command)
+You'll then need to reload Gradle to automatically apply these changes. This can be down by selecting either the blue refresh arrows that automatically appears when you make changes to the `build.gradle` file or by going to the Gradle tab in the top right and selecting the refresh arrows. Both are highlighted in the image below. This causes your project to automatically rebuild.
+
+[Insert image here]
+
+And just like that, you've added Halpbot to your project. Now you need to set it up so that you can begin creating actions!
+
+> [Continue to: Setting up Halpbot](https://github.com/pumbas600/HalpBot/wiki/Creating-Your-First-Command)
