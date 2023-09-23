@@ -1,6 +1,6 @@
 ## Beginners Guide
 
--   [Installing Halpbot](../Installing-HalpBot)
+-   [Installing Halpbot](./Installing-HalpBot)
 -   [Setting Up Your Bot](../Setting-Up-Your-Bot)
 -   [Creating Your First Command](../Creating-Your-First-Command)
 
